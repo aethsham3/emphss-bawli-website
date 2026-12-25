@@ -408,6 +408,24 @@ nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba
 @media(min-width:1024px){.hero-grid>div:first-child{text-shadow:none}}
 .marquee-wrap{background:var(--yellow)!important;color:#141038!important}
 .hero-grid::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,7,24,.88),rgba(6,7,24,.62) 52%,rgba(6,7,24,.12) 85%)}@media(min-width:1024px){.hero-grid::before{display:none}}/* hero-veil2 */
+
+/* cyclone-stage v2 (2026-12-25, owner: change dikh nahi raha tha) */
+.hero{overflow:visible;background:radial-gradient(ellipse 85% 60% at 50% 38%,#1a22a8 0%,rgba(26,34,168,.5) 45%,#05071f 80%)}
+@media(min-width:1024px){.hero{background:radial-gradient(ellipse 75% 65% at 65% 42%,#1a22a8 0%,rgba(26,34,168,.5) 45%,#05071f 80%)}}
+.logo-badge{background:var(--yellow);color:#141038;box-shadow:0 8px 24px rgba(255,224,74,.5)}
+.adm-pill{background:var(--yellow);color:#141038;border-color:var(--yellow);box-shadow:0 0 38px rgba(255,224,74,.55)}
+.adm-pill .ping-dot,.adm-pill .ping-dot::after{background:#141038}
+.hero h1 .exc{font-style:italic;color:var(--yellow);text-shadow:0 0 36px rgba(255,224,74,.45)}
+.hero-grid::before{display:none}
+.hero-grid>div:first-child{text-shadow:none}
+.cyclone-track{position:relative;height:185vh}
+.cyclone-stage{position:sticky;top:6rem;height:74dvh}
+.cyclone-stage .cyclone-box{position:absolute;inset:0;width:100%;height:100%;opacity:1}
+#card-field-mobile{position:absolute;inset:0;pointer-events:none}
+.cyclone-caption{position:absolute;left:0;right:0;bottom:.25rem;text-align:center;font-family:"Spline Sans Mono",monospace;font-size:10px;font-weight:900;letter-spacing:.3em;color:var(--peri)}
+@media(min-width:1024px){.cyclone-track{display:none}}
+@media(max-width:1023px){.hero-grid .cyclone-box{display:none}.scroll-cue{display:flex}}
+@media(prefers-reduced-motion:reduce){.cyclone-track{height:auto}.cyclone-stage{position:static;height:70vh}}
 </style>
 </head>
 <body>
@@ -1211,30 +1229,30 @@ nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = mini ? 170 : (w < 640 ? 240 : 350);
-      var labelCount = mini ? 6 : (w < 640 ? 6 : 10);
-      var cols = w < 640 ? 17 : 24, rows = Math.ceil(count / cols);
+      var count = mini ? 200 : (w < 640 ? 300 : 380);
+      var labelCount = mini ? 6 : (w < 640 ? 8 : 12);
+      var cols = w < 640 ? 15 : 24, rows = Math.ceil(count / cols);
       slips = [];
       for (var i = 0; i < count; i++) {
         var labelled = i < labelCount;
-        var v = labelled ? 0.1 + (i % 5) * 0.2 : Math.pow(Math.random(), 0.8);
+        var v = labelled ? 0.08 + (i % 6) * 0.17 : Math.pow(Math.random(), 0.8);
         slips.push({
           angle: labelled ? (i / labelCount) * Math.PI * 2 : Math.random() * Math.PI * 2,
-          speed: labelled ? 0.22 : 0.4 + Math.random() * 0.5 + (v > 0.4 && v < 0.65 ? 0.35 : 0),
-          size: labelled ? (w < 640 ? 70 : 92) : 20 + Math.random() * 24,
+          speed: labelled ? 0.3 : 0.55 + Math.random() * 0.6 + (v > 0.4 && v < 0.65 ? 0.4 : 0),
+          size: labelled ? (w < 640 ? 86 : 104) : (w < 640 ? 27 : 24) + Math.random() * 30,
           variant: Math.floor(Math.random() * 8),
           phase: Math.random() * Math.PI * 2,
-          gx: (((i % cols) + 0.5) / cols) * w + (Math.random() - 0.5) * 8,
-          gy: h * 0.14 + ((Math.floor(i / cols) + 0.5) / rows) * h * 0.74,
+          gx: labelled ? (((i % 4) + 0.5) / 4) * w : (((i % cols) + 0.5) / cols) * w + (Math.random() - 0.5) * 8,
+          gy: labelled ? h * (0.18 + Math.floor(i / 4) * 0.3) : h * 0.12 + ((Math.floor(i / cols) + 0.5) / rows) * h * 0.78,
           label: labelled ? CARD_LABELS[i % CARD_LABELS.length] : null,
-          v: v, radF: labelled ? 0.92 : 0.3 + Math.random() * 0.7
+          v: v, radF: labelled ? 0.95 : 0.25 + Math.random() * 0.75
         });
       }
       slips.sort(function (a, b) { return (a.label ? 1 : 0) - (b.label ? 1 : 0); });
     }
     function profile(v) {
-      if (v < 0.53) { var t = v / 0.53; return 1 - 0.68 * (t * t * (3 - 2 * t)); }
-      var t2 = (v - 0.53) / 0.47; return 0.32 + 0.58 * (t2 * t2 * (3 - 2 * t2));
+      if (v < 0.55) { var t = v / 0.55; return 1 - 0.84 * (t * t * (3 - 2 * t)); }
+      var t2 = (v - 0.55) / 0.45; return 0.16 + 0.66 * (t2 * t2 * (3 - 2 * t2));
     }
     function draw(now) {
       var parent = canvas.parentElement;
@@ -1244,13 +1262,18 @@ nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba
       var time = now / 1000;
       pointer.x += (pointer.tx - pointer.x) * 0.05;
       pointer.y += (pointer.ty - pointer.y) * 0.05;
-      var p = (reduced || mini) ? 0 : Math.min(1, Math.max(0, (window.scrollY - 10) / 520));
+      var p = 0;
+      if (!reduced && !mini) {
+        var track = canvas.closest ? canvas.closest("[data-cyclone-track]") : null;
+        if (track) { var rect = track.getBoundingClientRect(); p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight))); }
+        else p = Math.min(1, Math.max(0, (window.scrollY - 10) / 520));
+      }
       var e = p * p * (3 - 2 * p), burst = Math.sin(e * Math.PI);
-      var axisX = w * (mini ? 0.55 : (w < 640 ? 0.62 : 0.36)) + pointer.x * 8 + e * w * 0.08;
-      var maxRad = w * (mini ? 0.4 : 0.48) * (1 + burst * 0.3);
+      var axisX = w * (mini ? 0.55 : (w < 640 ? 0.5 : 0.42)) + pointer.x * 8;
+      var maxRad = w * (mini ? 0.42 : (w < 640 ? 0.54 : 0.5)) * (1 + burst * 0.35);
       var glow = ctx.createRadialGradient(axisX, h * 0.45, 0, axisX, h * 0.45, maxRad * 1.5);
-      glow.addColorStop(0, "rgba(59,130,246,0.4)");
-      glow.addColorStop(0.55, "rgba(37,99,235,0.18)");
+      glow.addColorStop(0, "rgba(59,130,246,0.55)");
+      glow.addColorStop(0.55, "rgba(37,99,235,0.25)");
       glow.addColorStop(1, "rgba(37,99,235,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(axisX - maxRad * 1.5, 0, maxRad * 3, h);
@@ -1261,28 +1284,42 @@ nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba
           ((i * 271.7 + (reduced ? 0 : time * 9)) % h), 1.6, 1.6);
       }
       ctx.globalAlpha = 1;
+      if (e < 0.9) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(147,197,253,0.35)"; ctx.lineWidth = 1.4;
+        ctx.globalAlpha = (1 - e) * 0.9;
+        [0.04, 0.22, 0.4, 0.55, 0.72, 0.9].forEach(function (rv) {
+          var rr = profile(rv) * maxRad;
+          ctx.beginPath();
+          ctx.ellipse(axisX, h * 0.03 + rv * h * 0.94, rr, Math.max(4, rr * 0.15), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
       slips.forEach(function (s) {
-        var spin = reduced ? 0 : time * s.speed * (1 + burst * 2.2);
-        var ang = s.angle + spin + e * 5.2;
-        var rad = profile(s.v) * maxRad * s.radF * (1 + burst * 0.18);
+        var spin = reduced ? 0 : time * s.speed * (1 + burst * 3);
+        var ang = s.angle + spin + e * 6.5;
+        var rad = profile(s.v) * maxRad * s.radF * (1 + burst * 0.22);
         var front = Math.sin(ang) * 0.5 + 0.5;
         var x = axisX + Math.cos(ang) * rad;
         var y = h * 0.03 + s.v * h * 0.94 + (reduced ? 0 : Math.sin(time * 0.9 + s.phase) * 3);
         var rot = Math.cos(ang) * 0.55 + (reduced ? 0 : Math.sin(time * 1.7 + s.phase) * 0.3);
-        var size = s.size * (s.label ? 1 : 0.6 + front * 0.65);
-        if (!s.label && e > 0) {
+        var size = s.size * (s.label ? 1 : 0.7 + front * 0.6);
+        if (e > 0) {
           var floatY = reduced ? 0 : Math.sin(time * 1.4 + s.phase) * 3;
           x = x + (s.gx - x) * e; y = y + (s.gy + floatY - y) * e;
           rot = rot * (1 - e) + Math.sin(time + s.phase) * 0.05 * e;
-          size = s.size * (1 - e * 0.2);
+          size = s.size * (s.label ? 1 : 1 - e * 0.15);
         } else if (s.label) {
           rot = reduced ? 0 : Math.sin(time * 0.9 + s.phase) * 0.08;
-          x = Math.min(w - 66, Math.max(66, x));
-          y = Math.min(h - 42, Math.max(42, y));
+        }
+        if (s.label) {
+          x = Math.min(w - 58, Math.max(58, x));
+          y = Math.min(h - 40, Math.max(40, y));
         }
         if (x < -90 || x > w + 90 || y < -70 || y > h + 70) return;
         ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-        ctx.globalAlpha = s.label ? 1 : 0.35 + front * 0.65;
+        ctx.globalAlpha = s.label ? 1 : 0.55 + front * 0.45;
         if (s.label) {
           var dw = size * (280 / 232), dh = dw * (160 / 280);
           ctx.drawImage(paperLabelSprite(s.label), -dw / 2, -dh / 2, dw, dh);
