@@ -269,16 +269,76 @@ function SectionHeading({ index, title, sub }: { index: string; title: ReactNode
   );
 }
 
-/* ---------------- 3D glowing card field (canvas) ---------------- */
+/* ---------------- 3D glowing card field (canvas) ----------------
+   Owner direction (2026-12-25, phone check): the cards must be UNMISSABLE on
+   mobile — they start assembled together as one glowing stepwell cluster,
+   on scroll they open ek-dam (all at once, outward burst) and then keep
+   floating/glowing continuously with parallax. Earlier version failed on
+   phones: only 90 small dim cards, behind a dark veil, scatter flew them
+   off-screen, and low-tier phones got a frozen still. Now: ~300 cards even
+   on mobile, bigger/brighter, drawn from pre-rendered glow sprites (cheap —
+   no per-frame shadowBlur), above the veil, opening within the first
+   ~500px of scroll to a wide floating field that stays in view. */
 type FieldCard = {
-  ax: number; ay: number; sx: number; sy: number;
-  w: number; h: number; z: number; rot: number; rotDir: number;
+  ax: number; ay: number; ox: number; oy: number;
+  w: number; z: number; rot: number; rotDir: number;
   color: string; alpha: number; phase: number; speed: number; glyph: string;
-  shape: "rect" | "circle" | "triangle";
-  seed: number;
+  circle: boolean; seed: number;
 };
-const PALETTE = ["#8f99ff", "#1b23d8", "#ffe04a", "#ff8dbd", "#5f6cff", "#c9ceff"];
+const PALETTE = ["#a5adff", "#4d57ff", "#ffe04a", "#ff8dbd", "#7d88ff", "#e3e6ff"];
 const GLYPHS = ["A+", "★", "Aa", "123", "∑", "✎", "π", "ABC"];
+
+/* Pre-rendered glowing card sprite: glow baked in once, then drawImage is
+   fast enough for ~350 cards on a phone. Sprite 160x116, card 104x71. */
+const spriteCache = new Map<string, HTMLCanvasElement>();
+function glowSprite(color: string): HTMLCanvasElement {
+  const cached = spriteCache.get(color);
+  if (cached) return cached;
+  const c = document.createElement("canvas");
+  c.width = 160; c.height = 116;
+  const g = c.getContext("2d");
+  if (g) {
+    const x = 28, y = 22, w = 104, h = 71, r = 15;
+    const rr = (rx: number, ry: number, rw: number, rh: number, rad: number) => {
+      g.beginPath();
+      g.moveTo(rx + rad, ry);
+      g.arcTo(rx + rw, ry, rx + rw, ry + rh, rad);
+      g.arcTo(rx + rw, ry + rh, rx, ry + rh, rad);
+      g.arcTo(rx, ry + rh, rx, ry, rad);
+      g.arcTo(rx, ry, rx + rw, ry, rad);
+      g.closePath();
+    };
+    g.shadowColor = color;
+    g.shadowBlur = 26;
+    g.fillStyle = color;
+    rr(x, y, w, h, r); g.fill();
+    g.shadowBlur = 0;
+    const grad = g.createLinearGradient(0, y, 0, y + h);
+    grad.addColorStop(0, "rgba(255,255,255,0.55)");
+    grad.addColorStop(0.42, "rgba(255,255,255,0.08)");
+    grad.addColorStop(1, "rgba(7,8,24,0.28)");
+    g.fillStyle = grad;
+    rr(x, y, w, h, r); g.fill();
+    g.strokeStyle = "rgba(255,255,255,0.65)";
+    g.lineWidth = 2.5;
+    rr(x + 2, y + 2, w - 4, h - 4, r - 2); g.stroke();
+  }
+  spriteCache.set(color, c);
+  return c;
+}
+function drawGlowCard(
+  ctx: CanvasRenderingContext2D, color: string,
+  x: number, y: number, cw: number, rot: number, alpha: number,
+) {
+  const dw = cw * (160 / 104);
+  const dh = dw * (116 / 160);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.globalAlpha = Math.min(1, alpha);
+  ctx.drawImage(glowSprite(color), -dw / 2, -dh / 2, dw, dh);
+  ctx.restore();
+}
 
 function CardField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -289,12 +349,18 @@ function CardField() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const nav = navigator as Navigator & { deviceMemory?: number };
+    // Low-tier phones get FEWER cards, never a frozen still — the float and
+    // the scroll-open are the whole point, and sprites keep them cheap.
     const lowTier = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 2;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || lowTier;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let cards: FieldCard[] = [];
     let raf = 0;
     let running = true;
     let visible = true;
+    let lastW = 0;
+    let lastH = 0;
+    let lastScroll = getScrollTop();
+    let vel = 0;
     const start = performance.now();
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
@@ -303,57 +369,59 @@ function CardField() {
       if (!parent) return;
       const w = parent.clientWidth;
       const h = parent.clientHeight;
+      lastW = w; lastH = h;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // Device tiers: desktop 350 glowing cards, mid 170, mobile 90 (own art direction).
-      const count = w < 640 ? 90 : w < 1024 ? 170 : 350;
+      // ~350-card feel on EVERY screen: mobile 300, tablet 325, desktop 350.
+      const count = lowTier ? 230 : w < 640 ? 300 : w < 1024 ? 325 : 350;
+      const vh = window.innerHeight;
+      // Assembled cluster sits right behind the headline (first viewport),
+      // not spread over the whole tall hero where half of it hides behind
+      // the campus photo.
       const cx = w * 0.5;
-      const cy = h * 0.44;
+      const cy = Math.max(320, Math.min(460, h * 0.38));
+      const rx = w * 0.49;
+      const ry = w < 640 ? 300 : 345;
+      const firstView = Math.min(h, vh * 1.15);
       cards = Array.from({ length: count }, (_, i) => {
         const t = i / count;
-        // Assembled formation: concentric stepwell (bawli) tiers — six levels
-        // descending to a glowing yellow centre, like Nursery → Class 12.
-        // (Design motif only; not a claim about the town name's origin.)
-        const tierCount = 6;
-        const tier = Math.min(tierCount - 1, Math.floor(Math.sqrt(t) * tierCount));
-        const tierT = (tier + 0.5) / tierCount;
+        // Assembled: concentric stepwell (bawli) tiers — six levels around
+        // the headline, glowing yellow at the centre. (Design motif only.)
+        const tier = Math.min(5, Math.floor(Math.sqrt(t) * 6));
         const angle = i * 2.399963 + tier * 0.35;
-        const ax = cx + Math.cos(angle) * w * (0.05 + 0.42 * tierT) + (Math.random() - 0.5) * 22;
-        const ay = cy + Math.sin(angle) * h * (0.04 + 0.38 * tierT) + (Math.random() - 0.5) * 22;
-        const sAngle = Math.atan2(ay - cy, ax - cx) + (Math.random() - 0.5) * 0.7;
-        const sDist = Math.max(w, h) * (0.55 + Math.random() * 0.55);
-        const z = 0.35 + Math.random() * 0.95;
-        const cw = (11 + Math.random() * 27) * z;
+        const rf = 0.15 + 0.85 * Math.pow(t, 0.65);
+        const ax = cx + Math.cos(angle) * rx * rf + (Math.random() - 0.5) * 16;
+        const ay = cy + Math.sin(angle) * ry * rf + (Math.random() - 0.5) * 16;
+        // Open field: cards burst outward to fill the hero and STAY there
+        // floating — 65% land in the first viewport so the opening is seen,
+        // the rest spread down around the campus photo.
+        const edge = Math.random() < 0.45;
+        const ox = edge
+          ? (Math.random() < 0.5 ? Math.random() * w * 0.24 : w * (0.76 + Math.random() * 0.24))
+          : w * (0.02 + Math.random() * 0.96);
+        const oy = Math.random() < 0.65
+          ? 24 + Math.random() * Math.max(120, firstView - 48)
+          : firstView + Math.random() * Math.max(60, h - firstView - 30);
+        const z = 0.5 + Math.random() * 0.85;
+        const cw = (15 + Math.random() * 30) * z;
         return {
-          ax, ay,
-          sx: cx + Math.cos(sAngle) * sDist,
-          sy: cy + Math.sin(sAngle) * sDist * 0.8,
-          w: cw, h: cw * 0.68, z,
+          ax, ay, ox, oy,
+          w: cw, z,
           rot: (Math.random() - 0.5) * 0.7,
           rotDir: Math.random() > 0.5 ? 1 : -1,
-          color: tier === 0 ? "#ffe04a" : (PALETTE[i % PALETTE.length] ?? "#8f99ff"),
-          alpha: 0.34 + Math.random() * 0.52,
+          color: tier === 0 ? "#ffe04a" : (PALETTE[i % PALETTE.length] ?? "#a5adff"),
+          alpha: 0.55 + Math.random() * 0.45,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.4 + Math.random() * 0.8,
-          glyph: i % 19 === 0 ? (GLYPHS[Math.floor(i / 19) % GLYPHS.length] ?? "") : "",
-          shape: (i % 13 === 0 ? "circle" : i % 17 === 0 ? "triangle" : "rect") as FieldCard["shape"],
+          speed: 0.55 + Math.random() * 0.85,
+          glyph: i % 23 === 0 && cw > 24 ? (GLYPHS[Math.floor(i / 23) % GLYPHS.length] ?? "") : "",
+          circle: i % 11 === 0,
           seed: Math.random(),
         };
       }).sort((a, b) => a.z - b.z);
-    };
-
-    const roundRect = (x: number, y: number, w: number, h: number, r: number) => {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
     };
 
     const draw = (now: number) => {
@@ -362,27 +430,62 @@ function CardField() {
       const w = parent.clientWidth;
       const h = parent.clientHeight;
       ctx.clearRect(0, 0, w, h);
-      const intro = reduced ? 1 : Math.min(1, (now - start) / 1700);
-      const introEased = 1 - Math.pow(1 - intro, 3);
-      // Converge → hold → scatter: cards hold the stepwell briefly, then burst.
-      const rawScroll = Math.min(1, Math.max(0, getScrollTop() / Math.max(1, h * 0.85)));
-      const scrollP = Math.min(1, Math.max(0, (rawScroll - 0.12) / 0.88));
-      const scatter = Math.max(1 - introEased, scrollP * scrollP * (3 - 2 * scrollP));
+      const scrollTop = getScrollTop();
+      vel += ((scrollTop - lastScroll) - vel) * 0.12;
+      lastScroll = scrollTop;
+      const velClamped = Math.max(-60, Math.min(60, vel));
+      // Ek-dam open: fully open within the first ~500px of scroll, while
+      // the hero is still on screen — no dead-zone hold, no flying away.
+      const vh = window.innerHeight;
+      const openDist = Math.max(320, Math.min(540, vh * 0.62));
+      const scrollOpen = reduced ? 0 : Math.min(1, Math.max(0, (scrollTop - 16) / openDist));
+      // Load: cards settle together from slightly-open in under a second,
+      // then hold assembled, floating, until the user scrolls.
+      const introP = reduced ? 1 : Math.min(1, (now - start) / 900);
+      const introOpen = (1 - (1 - Math.pow(1 - introP, 3))) * 0.32;
+      const open = Math.max(scrollOpen, introOpen);
       pointer.x += (pointer.tx - pointer.x) * 0.045;
       pointer.y += (pointer.ty - pointer.y) * 0.045;
       const time = now / 1000;
-      const pos = (c: FieldCard) => ({
-        x: c.ax + (c.sx - c.ax) * scatter + pointer.x * 44 * c.z + (reduced ? 0 : Math.cos(time * c.speed * 0.7 + c.phase) * 4 * c.z),
-        y: c.ay + (c.sy - c.ay) * scatter + (reduced ? 0 : Math.sin(time * c.speed + c.phase) * 10 * c.z) + pointer.y * 30 * c.z,
-      });
-      // particle constellation lines while the stepwell is assembled
-      if (scatter < 0.55) {
+      const cx = w * 0.5;
+      const cy = Math.max(320, Math.min(460, h * 0.38));
+
+      // Pulsing core glow behind the assembled cluster.
+      const coreR = (w < 640 ? 240 : 380) * (0.75 + open * 0.55) * (reduced ? 1 : 1 + Math.sin(time * 1.6) * 0.05);
+      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+      core.addColorStop(0, `rgba(77,87,255,${0.42 * (1 - open * 0.45)})`);
+      core.addColorStop(0.55, `rgba(255,141,189,${0.16 * (1 - open * 0.45)})`);
+      core.addColorStop(1, "rgba(77,87,255,0)");
+      ctx.fillStyle = core;
+      ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR * 2);
+
+      const pos = (c: FieldCard) => {
+        // Per-card stagger + overshoot easing = one sudden burst outward.
+        const lp = Math.min(1, Math.max(0, (open - c.seed * 0.22) / 0.78));
+        const e = 1 + 2.4 * Math.pow(lp - 1, 3) + 1.4 * Math.pow(lp - 1, 2);
+        const floatAmp = reduced ? 0 : 1;
+        return {
+          e,
+          x: c.ax + (c.ox - c.ax) * e
+            + Math.cos(time * c.speed * 0.9 + c.phase) * (5 + 8 * e) * c.z * floatAmp
+            + pointer.x * 36 * c.z + velClamped * 0.3 * c.z,
+          // Parallax lag once open: cards drift slower than the page, so
+          // they stay floating in view instead of scrolling away.
+          y: c.ay + (c.oy - c.ay) * e
+            + Math.sin(time * c.speed + c.phase) * (9 + 11 * e) * c.z * floatAmp
+            + pointer.y * 24 * c.z
+            + Math.min(scrollTop, 700) * 0.3 * c.z * Math.min(1, Math.max(0, e)),
+        };
+      };
+
+      // Constellation lines while the stepwell is still assembled.
+      if (open < 0.5) {
         ctx.save();
-        ctx.strokeStyle = "#8f99ff";
+        ctx.strokeStyle = "#a5adff";
         ctx.lineWidth = 1;
-        ctx.globalAlpha = (0.55 - scatter) * 0.75;
+        ctx.globalAlpha = (0.5 - open) * 0.9;
         ctx.beginPath();
-        for (let i = 0; i + 7 < cards.length; i += 6) {
+        for (let i = 0; i + 7 < cards.length; i += 5) {
           const a = cards[i];
           const b = cards[i + 7];
           if (!a || !b) continue;
@@ -394,50 +497,44 @@ function CardField() {
         ctx.stroke();
         ctx.restore();
       }
+
       for (let i = 0; i < cards.length; i++) {
         const c = cards[i];
         if (!c) continue;
-        const { x, y } = pos(c);
-        if (x < -70 || x > w + 70 || y < -70 || y > h + 70) continue;
-        const scale = 1 + scatter * 0.35 * c.z;
+        const p = pos(c);
+        if (p.x < -90 || p.x > w + 90 || p.y < -90 || p.y > h + 90) continue;
+        const e = Math.min(1, Math.max(0, p.e));
+        const scale = (0.82 + 0.38 * e) * (reduced ? 1 : 1 + Math.sin(time * 1.3 + c.phase) * 0.05);
         const cw = c.w * scale;
-        const ch = c.h * scale;
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(c.rot + scatter * c.rotDir * 1.15 + (reduced ? 0 : Math.sin(time * 0.5 + c.phase) * 0.05));
-        ctx.globalAlpha = c.alpha * (1 - scatter * 0.25);
-        if (i % 2 === 0) { ctx.shadowColor = c.color; ctx.shadowBlur = 24 * c.z; }
-        ctx.fillStyle = c.color;
-        if (c.shape === "circle") {
+        const rot = c.rot * (0.6 + 0.7 * e) + e * c.rotDir * 0.85
+          + (reduced ? 0 : Math.sin(time * 0.7 + c.phase) * 0.1)
+          + velClamped * 0.0018 * c.z;
+        const alpha = c.alpha * (1 - 0.16 * e);
+        if (c.circle) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, alpha);
+          ctx.shadowColor = c.color;
+          ctx.shadowBlur = 16 * c.z;
+          ctx.fillStyle = c.color;
           ctx.beginPath();
-          ctx.arc(0, 0, cw / 2, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, cw / 3.2, 0, Math.PI * 2);
           ctx.fill();
-        } else if (c.shape === "triangle") {
-          ctx.beginPath();
-          ctx.moveTo(0, -ch / 2);
-          ctx.lineTo(cw / 2, ch / 2);
-          ctx.lineTo(-cw / 2, ch / 2);
-          ctx.closePath();
-          ctx.fill();
+          ctx.restore();
         } else {
-          roundRect(-cw / 2, -ch / 2, cw, ch, Math.min(6, cw * 0.18));
-          ctx.fill();
-          ctx.shadowBlur = 0;
-          ctx.globalAlpha *= 0.55;
-          ctx.fillStyle = "#ffffff";
-          roundRect(-cw / 2, -ch / 2, cw, ch * 0.34, Math.min(6, cw * 0.18));
-          ctx.fill();
+          drawGlowCard(ctx, c.color, p.x, p.y, cw, rot, alpha);
         }
-        ctx.shadowBlur = 0;
         if (c.glyph) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(rot);
           ctx.globalAlpha = 0.95;
           ctx.fillStyle = "#0a0c2e";
-          ctx.font = `700 ${Math.max(9, cw * 0.4)}px Archivo, sans-serif`;
+          ctx.font = `800 ${Math.max(10, cw * 0.38)}px Archivo, sans-serif`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillText(c.glyph, 0, 1);
+          ctx.restore();
         }
-        ctx.restore();
       }
     };
 
@@ -453,7 +550,16 @@ function CardField() {
     } else {
       raf = requestAnimationFrame(loop);
     }
-    const ro = new ResizeObserver(() => { build(); if (reduced) draw(performance.now()); });
+    // Rebuild only on real size changes — mobile URL-bar show/hide must not
+    // reshuffle the whole field mid-scroll.
+    const ro = new ResizeObserver(() => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      if (Math.abs(parent.clientWidth - lastW) > 40 || Math.abs(parent.clientHeight - lastH) > 160) {
+        build();
+        if (reduced) draw(performance.now());
+      }
+    });
     if (canvas.parentElement) ro.observe(canvas.parentElement);
     const io = new IntersectionObserver((e) => { visible = e[0]?.isIntersecting ?? true; }, { threshold: 0 });
     io.observe(canvas);
@@ -471,7 +577,7 @@ function CardField() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]" />;
 }
 
 /* ---------------- hero ---------------- */
@@ -498,12 +604,13 @@ function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[34rem] w-[54rem] -translate-x-1/2 rounded-full bg-[var(--accent)] opacity-30 blur-[130px]" />
       <div aria-hidden="true" className="pointer-events-none absolute right-[-8rem] top-1/3 h-80 w-80 rounded-full bg-[var(--pink)] opacity-15 blur-[110px]" />
       <div aria-hidden="true" className="pointer-events-none absolute left-[-8rem] bottom-0 h-80 w-80 rounded-full bg-[var(--yellow)] opacity-10 blur-[110px]" />
+      {/* readability veil sits UNDER the card field now — the glowing cards
+          must never be dimmed behind it (owner phone check, 2026-12-25) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_58%_at_30%_46%,rgba(7,8,24,0.52),rgba(7,8,24,0.22)_55%,transparent_78%)] lg:bg-[radial-gradient(ellipse_48%_62%_at_26%_48%,rgba(7,8,24,0.55),rgba(7,8,24,0.24)_58%,transparent_80%)]" />
       <CardField />
-      {/* readability veil behind hero text */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_58%_at_30%_46%,rgba(7,8,24,0.78),rgba(7,8,24,0.35)_55%,transparent_78%)] lg:bg-[radial-gradient(ellipse_48%_62%_at_26%_48%,rgba(7,8,24,0.82),rgba(7,8,24,0.38)_58%,transparent_80%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-t from-[var(--bg)] to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-10 text-center sm:px-6 lg:pb-20 lg:pt-14">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-10 text-center sm:px-6 lg:pb-20 lg:pt-14">
         {/* vertical side labels */}
         <p aria-hidden="true" className="absolute left-2 top-40 hidden font-mono text-[10px] font-bold tracking-[0.45em] text-[rgba(143,153,255,0.75)] [writing-mode:vertical-rl] lg:block">BAWLI SAAJ · THANAMANDI · RAJOURI</p>
         <p aria-hidden="true" className="absolute right-2 top-40 hidden font-mono text-[10px] font-bold tracking-[0.45em] text-[rgba(255,141,189,0.8)] [writing-mode:vertical-rl] lg:block">EST. 2002 · JKBOSE · NURSERY—12</p>
@@ -523,14 +630,14 @@ function Hero() {
           </p>
         </Reveal>
         <Reveal delay={180}>
-          <h1 className="mt-4 font-black uppercase leading-[0.88] tracking-tight">
+          <h1 className="mt-4 font-black uppercase leading-[0.88] tracking-tight [text-shadow:0_4px_34px_rgba(7,8,24,0.9)]">
             <span className="block whitespace-nowrap text-[12.5vw] sm:text-8xl lg:text-[9.5rem]">Education</span>
             <span className="block text-[11vw] text-transparent sm:text-7xl lg:text-[7.5rem]" style={{ WebkitTextStroke: "2px rgba(143,153,255,0.85)" }}>for</span>
             <span className="shimmer block whitespace-nowrap text-[12.5vw] sm:text-8xl lg:text-[9.5rem]">Excellence</span>
           </h1>
         </Reveal>
         <Reveal delay={270}>
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-[var(--dim)] sm:text-lg">
+          <p className="mx-auto mt-7 max-w-2xl rounded-3xl bg-[rgba(7,8,24,0.55)] px-5 py-4 text-base font-medium leading-relaxed text-[#dfe3ff] backdrop-blur-[3px] [text-shadow:0_2px_18px_rgba(7,8,24,0.95)] sm:text-lg">
             Nursery to Class 12 under JKBOSE, serving Bawli Saaj since 2002 — 600+ students,
             25 teachers, two campuses and a library of 2000+ books.
           </p>
@@ -544,8 +651,13 @@ function Hero() {
               <IconPhone className="h-5 w-5 text-[var(--peri)]" /> {PHONE_DISPLAY}
             </Magnetic>
           </div>
-          <p aria-hidden="true" className="mt-6 font-mono text-[10px] tracking-[0.22em] text-[rgba(143,153,255,0.75)]">
+          <p aria-hidden="true" className="mt-6 font-mono text-[10px] tracking-[0.22em] text-[rgba(198,203,245,0.9)] [text-shadow:0_2px_14px_rgba(7,8,24,0.95)]">
             SYS.STATUS: ADMISSIONS_OPEN {"//"} BOARD: JKBOSE {"//"} CAMPUSES: 02 {"//"} DEPTH: NURSERY→12
+          </p>
+          <p aria-hidden="true" className="mt-5 flex items-center justify-center gap-2.5 font-mono text-[11px] font-black tracking-[0.3em] text-[var(--yellow)] [text-shadow:0_2px_16px_rgba(7,8,24,0.95)]">
+            <span className="animate-bounce text-base leading-none">↓</span>
+            SCROLL — WATCH THE CARDS OPEN
+            <span className="animate-bounce text-base leading-none">↓</span>
           </p>
         </Reveal>
 
@@ -1622,7 +1734,7 @@ function FooterWave() {
     let raf = 0;
     let running = true;
     let visible = true;
-    type WaveCard = { x: number; row: number; w: number; h: number; color: string; phase: number; speed: number; rot: number; alpha: number };
+    type WaveCard = { x: number; row: number; w: number; color: string; phase: number; speed: number; rot: number; alpha: number };
     let cards: WaveCard[] = [];
     const build = () => {
       const parent = canvas.parentElement;
@@ -1635,20 +1747,20 @@ function FooterWave() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const perRow = w < 640 ? 14 : 26;
+      // Dense wave on phones too — footer is never flat, never sparse.
+      const perRow = w < 640 ? 22 : 34;
       cards = [];
       for (let row = 0; row < 4; row++) {
         for (let i = 0; i < perRow; i++) {
-          const cw = 12 + Math.random() * 24;
           cards.push({
             x: (i + Math.random() * 0.7) / perRow,
             row,
-            w: cw, h: cw * 0.68,
-            color: PALETTE[(i + row * 2) % PALETTE.length] ?? "#8f99ff",
+            w: 16 + Math.random() * 28,
+            color: PALETTE[(i + row * 2) % PALETTE.length] ?? "#a5adff",
             phase: Math.random() * Math.PI * 2,
             speed: 0.7 + Math.random() * 0.9,
             rot: (Math.random() - 0.5) * 0.8,
-            alpha: 0.4 + Math.random() * 0.55,
+            alpha: 0.55 + Math.random() * 0.45,
           });
         }
       }
@@ -1661,29 +1773,14 @@ function FooterWave() {
       ctx.clearRect(0, 0, w, h);
       const time = now / 1000;
       for (const c of cards) {
-        const baseY = h * (0.22 + c.row * 0.2);
-        // Leher: each card rides a travelling sine wave, rows offset in phase.
-        const wave = Math.sin(c.x * Math.PI * 4 + time * 1.6 + c.row * 1.1) * (14 + c.row * 5);
-        const bob = reduced ? 0 : Math.sin(time * c.speed + c.phase) * 7;
-        const x = c.x * w;
-        const y = baseY + wave + bob;
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(c.rot + (reduced ? 0 : Math.sin(time * 0.8 + c.phase) * 0.16));
-        ctx.globalAlpha = c.alpha;
-        ctx.shadowColor = c.color;
-        ctx.shadowBlur = 18;
-        ctx.fillStyle = c.color;
-        ctx.beginPath();
-        ctx.roundRect(-c.w / 2, -c.h / 2, c.w, c.h, Math.min(6, c.w * 0.18));
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.globalAlpha *= 0.5;
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.roundRect(-c.w / 2, -c.h / 2, c.w, c.h * 0.34, Math.min(6, c.w * 0.18));
-        ctx.fill();
-        ctx.restore();
+        const baseY = h * (0.2 + c.row * 0.21);
+        // Leher: each card rides a travelling sine wave, rows offset in
+        // phase, bobbing and tilting continuously — never flat.
+        const wave = reduced ? Math.sin(c.x * Math.PI * 4 + c.row * 1.1) * (16 + c.row * 6)
+          : Math.sin(c.x * Math.PI * 4 + time * 1.7 + c.row * 1.1) * (16 + c.row * 6);
+        const bob = reduced ? 0 : Math.sin(time * c.speed + c.phase) * 9;
+        const rot = c.rot + (reduced ? 0 : Math.sin(time * 0.85 + c.phase) * 0.18);
+        drawGlowCard(ctx, c.color, c.x * w, baseY + wave + bob, c.w, rot, c.alpha);
       }
     };
     const loop = (now: number) => {
@@ -1755,7 +1852,7 @@ function Footer({ isOwner }: { isOwner: boolean }) {
       <div className="relative overflow-hidden px-2 pb-10 pt-6">
         {/* glowing cards floating in waves — footer is never flat */}
         <FooterWave />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_50%_45%,rgba(5,6,26,0.72),transparent_75%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_50%_45%,rgba(5,6,26,0.42),transparent_75%)]" />
         <p aria-hidden="true" className="shimmer relative select-none text-center text-[13.5vw] font-black leading-[0.85] tracking-tight opacity-90 lg:text-[10rem]">EMPHSS</p>
         <p aria-hidden="true" className="relative mt-2 text-center font-mono text-[11px] font-bold tracking-[0.6em] text-[var(--peri)]">B A W L I · S A A J · E S T . 2 0 0 2</p>
       </div>
