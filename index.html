@@ -89,29 +89,30 @@ nav.main a:hover{background:rgba(143,153,255,.12);color:#fff}
 .hero{position:relative;overflow:hidden}
 .glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(110px)}
 #card-field{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 30% 46%,rgba(7,8,24,.52),rgba(7,8,24,.22) 55%,transparent 78%)}
+.hero-veil{position:absolute;left:50%;top:4rem;z-index:1;transform:translateX(-50%);width:min(58rem,104%);height:26rem;pointer-events:none;background:radial-gradient(ellipse 52% 50% at 50% 44%,rgba(7,8,24,.86),rgba(7,8,24,.62) 52%,rgba(7,8,24,.18) 76%,transparent 92%)}
 .hero-fade{position:absolute;left:0;right:0;bottom:0;z-index:1;height:10rem;background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}
-.hero-inner{position:relative;z-index:2;text-align:center;padding-top:2.5rem;padding-bottom:4rem}
-@media(min-width:1024px){.hero-inner{padding-top:3.5rem;padding-bottom:5rem}}
+.hero-inner{position:relative;z-index:2;text-align:center;padding-top:5rem;padding-bottom:4rem}
+@media(min-width:640px){.hero-veil{top:0;height:38rem}}
+@media(min-width:1024px){.hero-inner{padding-top:6rem;padding-bottom:5rem}.hero-sub{margin-top:1.75rem}.hero-ctas{margin-top:2rem}}
 .side-label{position:absolute;top:10rem;display:none;font-family:"Spline Sans Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.45em;writing-mode:vertical-rl}
 @media(min-width:1024px){.side-label{display:block}}
 .adm-pill{position:relative;z-index:10;display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;border:1px solid rgba(255,224,74,.7);background:rgba(7,8,24,.88);padding:.55rem 1.25rem;font-family:"Spline Sans Mono",monospace;font-size:.75rem;font-weight:900;letter-spacing:.25em;color:var(--yellow);box-shadow:0 0 30px rgba(255,224,74,.25);backdrop-filter:blur(8px)}
-.school-pill{position:relative;z-index:10;display:inline-block;margin-top:1.75rem;border-radius:999px;background:rgba(7,8,24,.72);padding:.4rem 1rem;font-family:"Spline Sans Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--peri);backdrop-filter:blur(8px)}
+.school-pill{position:relative;z-index:10;display:inline-block;margin-top:1.75rem;border-radius:999px;background:rgba(7,8,24,.88);padding:.4rem 1rem;font-family:"Spline Sans Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--peri);backdrop-filter:blur(8px)}
 @media(min-width:640px){.school-pill{font-size:.875rem}}
 h1{margin-top:1rem;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.02em;text-shadow:0 4px 34px rgba(7,8,24,.9)}
 h1 .l1,h1 .l3{display:block;white-space:nowrap;font-size:12.5vw}
 h1 .l2{display:block;font-size:11vw;color:transparent;-webkit-text-stroke:2px rgba(143,153,255,.85)}
 @media(min-width:640px){h1 .l1,h1 .l3{font-size:6rem}h1 .l2{font-size:4.5rem}}
 @media(min-width:1024px){h1 .l1,h1 .l3{font-size:9.5rem}h1 .l2{font-size:7.5rem}}
-.hero-sub{margin:1.75rem auto 0;max-width:42rem;color:#dfe3ff;font-weight:500;line-height:1.7;text-shadow:0 2px 18px rgba(7,8,24,.95);background:rgba(7,8,24,.55);border-radius:1.5rem;padding:1rem 1.25rem;backdrop-filter:blur(3px)}
+.hero-sub{margin:3.5rem auto 0;max-width:42rem;color:#dfe3ff;font-weight:500;line-height:1.7;text-shadow:0 2px 18px rgba(7,8,24,.95);background:rgba(7,8,24,.84);border-radius:1.5rem;padding:1rem 1.25rem;backdrop-filter:blur(3px)}
 @media(min-width:640px){.hero-sub{font-size:1.125rem}}
-.hero-ctas{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem}
+.hero-ctas{margin-top:3.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem}
 .hero-ctas .btn{padding:1rem 2rem;font-size:1rem}
 .telemetry{margin-top:1.5rem;font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.22em;color:rgba(198,203,245,.9);text-shadow:0 2px 14px rgba(7,8,24,.95)}
 .scroll-cue{margin-top:1.25rem;display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:"Spline Sans Mono",monospace;font-size:11px;font-weight:900;letter-spacing:.3em;color:var(--yellow);text-shadow:0 2px 16px rgba(7,8,24,.95)}
 .scroll-cue span{font-size:1rem;line-height:1;animation:cueBounce 1.1s ease-in-out infinite}
 @keyframes cueBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.campus-strip{position:relative;margin:3rem auto 0;max-width:64rem;text-align:left}
+.campus-strip{position:relative;margin:6rem auto 0;max-width:64rem;text-align:left}
 .orbit{position:absolute;border-radius:50%;pointer-events:none;z-index:2;display:none}
 @media(min-width:640px){.orbit{display:block}}
 .orbit .planet{position:absolute;border-radius:50%}
@@ -321,9 +322,9 @@ footer{border-top:1px solid var(--border);background:#05061a}
 @media(min-width:768px){.footer-links{grid-template-columns:1fr}}
 .footer-links a{color:var(--dim);transition:.2s}
 .footer-links a:hover{color:var(--yellow)}
-.footer-wave-wrap{position:relative;overflow:hidden;padding:1.5rem .5rem 2.5rem}
+.footer-wave-wrap{position:relative;overflow:hidden;padding:5rem .5rem}
 #footer-wave{position:absolute;inset:0;pointer-events:none}
-.footer-veil{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 50% 45%,rgba(5,6,26,.42),transparent 75%);pointer-events:none}
+.footer-veil{position:absolute;inset:0;background:radial-gradient(ellipse 58% 62% at 50% 50%,rgba(5,6,26,.78),rgba(5,6,26,.35) 62%,transparent 85%);pointer-events:none}
 .footer-word{position:relative;text-align:center;font-size:13.5vw;font-weight:900;line-height:.85;letter-spacing:-.02em;opacity:.9;user-select:none}
 @media(min-width:1024px){.footer-word{font-size:10rem}}
 .footer-sub{position:relative;margin-top:.5rem;text-align:center;font-family:"Spline Sans Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.6em;color:var(--peri)}
@@ -407,8 +408,8 @@ html{scroll-behavior:auto}
   <div class="glow" style="top:-10rem;left:50%;transform:translateX(-50%);width:54rem;height:34rem;background:var(--accent);opacity:.3;filter:blur(130px)" aria-hidden="true"></div>
   <div class="glow" style="right:-8rem;top:33%;width:20rem;height:20rem;background:var(--pink);opacity:.15" aria-hidden="true"></div>
   <div class="glow" style="left:-8rem;bottom:0;width:20rem;height:20rem;background:var(--yellow);opacity:.1" aria-hidden="true"></div>
-  <div class="hero-veil" aria-hidden="true"></div>
   <canvas id="card-field" aria-hidden="true"></canvas>
+  <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-fade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <p class="side-label" style="left:.5rem;color:rgba(143,153,255,.75)" aria-hidden="true">BAWLI SAAJ · THANAMANDI · RAJOURI</p>
@@ -430,7 +431,7 @@ html{scroll-behavior:auto}
           +91 97979 68278</a>
       </div>
       <p class="telemetry" aria-hidden="true">SYS.STATUS: ADMISSIONS_OPEN // BOARD: JKBOSE // CAMPUSES: 02 // DEPTH: NURSERY→12</p>
-      <p class="scroll-cue" aria-hidden="true"><span>↓</span>SCROLL — WATCH THE CARDS OPEN<span>↓</span></p>
+      <p class="scroll-cue" aria-hidden="true"><span>↓</span>SCROLL — CARDS OPEN UP<span>↓</span></p>
     </div>
 
     <div class="reveal campus-strip" data-delay="250">
@@ -940,7 +941,7 @@ html{scroll-behavior:auto}
       <p>© <span id="year"></span> EMPHSS Bawli Saaj. All rights reserved.</p>
       <details class="design-note">
         <summary>How this design was chosen</summary>
-        <p>Claude, ChatGPT and Gemini design directions were consulted and compared: Claude's stepwell (bawli) journey was the most unique and local, ChatGPT's universe-of-learning the most premium, Gemini's stage clusters the most practical. This site combines all three — stepwell tiers of glowing cards, orbital rings and constellations, stage clusters with a timeline, and calm readable sections for parents. The stepwell is a design motif, not a claim about the town name's origin. Full comparison in DESIGN_NOTES.md.</p>
+        <p>Claude, ChatGPT and Gemini design directions were consulted and compared: Claude's stepwell (bawli) journey was the most unique and local, ChatGPT's universe-of-learning the most premium, Gemini's stage clusters the most practical. This site combines all three — stepwell tiers of labelled floating cards, orbital rings and constellations, stage clusters with a timeline, and calm readable sections for parents. The stepwell is a design motif, not a claim about the town name's origin. Full comparison in DESIGN_NOTES.md.</p>
       </details>
     </div>
   </div>
@@ -1409,21 +1410,48 @@ html{scroll-behavior:auto}
   onScroll();
   backTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
 
-  /* ---------- 3D glowing card field ----------
-     Owner phone check (2026-12-25): cards must be UNMISSABLE on mobile —
-     start assembled together, on scroll open ek-dam outward, then keep
-     floating/glowing continuously with parallax. ~300 cards even on phones,
-     pre-rendered glow sprites (no per-frame shadowBlur), above the veil. */
+  /* ---------- floating labelled cards ----------
+     Owner phone check (2026-12-25, second): ~300 EMPTY glowing cards were
+     "bekar" — their opacity hid the headline and blank cards say nothing.
+     Now every card is solid dark with school writing on it (subjects,
+     classes, stats, values), 14 on phones / 22 on desktop, ringed around
+     the headline, opening outward on scroll, slight tilt only so words
+     stay readable. Dark veil sits ABOVE cards, below hero text. */
+  var CARD_LABELS = [
+    { big: "Admissions", small: "OPEN NOW", color: "#ffe04a", solid: true },
+    { big: "600+", small: "STUDENTS", color: "#ffe04a" },
+    { big: "100%", small: "BOARD RESULTS", color: "#ff8dbd" },
+    { big: "Maths", small: "SUBJECT", color: "#a5adff" },
+    { big: "Nursery", small: "NEW CAMPUS", color: "#ff8dbd" },
+    { big: "JKBOSE", small: "BOARD", color: "#e3e6ff" },
+    { big: "English", small: "SUBJECT", color: "#a5adff" },
+    { big: "2000+", small: "LIBRARY BOOKS", color: "#ffe04a" },
+    { big: "Excellence", small: "OUR MOTTO", color: "#e3e6ff" },
+    { big: "Science", small: "SUBJECT", color: "#a5adff" },
+    { big: "Class 12", small: "HIGHER SECONDARY", color: "#ff8dbd" },
+    { big: "25", small: "TEACHERS", color: "#ffe04a" },
+    { big: "Urdu", small: "SUBJECT", color: "#a5adff" },
+    { big: "Computer", small: "SUBJECT", color: "#a5adff" },
+    { big: "Class 10", small: "BOARD YEAR", color: "#ff8dbd" },
+    { big: "6", small: "SCHOOL BUSES", color: "#ffe04a" },
+    { big: "Discipline", small: "VALUE", color: "#e3e6ff" },
+    { big: "2002", small: "ESTABLISHED", color: "#ffe04a" },
+    { big: "Nursery–12", small: "ALL CLASSES", color: "#ff8dbd" },
+    { big: "Confidence", small: "VALUE", color: "#e3e6ff" },
+    { big: "2", small: "CAMPUSES", color: "#ffe04a" },
+    { big: "Mon–Sat", small: "8 AM – 3 PM", color: "#a5adff" }
+  ];
   var PALETTE = ["#a5adff", "#4d57ff", "#ffe04a", "#ff8dbd", "#7d88ff", "#e3e6ff"];
-  var GLYPHS = ["A+", "★", "Aa", "123", "∑", "✎", "π", "ABC"];
   var spriteCache = {};
-  function glowSprite(color) {
-    if (spriteCache[color]) return spriteCache[color];
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { spriteCache = {}; });
+  function labelSprite(label) {
+    var key = label.big + "|" + label.small;
+    if (spriteCache[key]) return spriteCache[key];
     var c = document.createElement("canvas");
-    c.width = 160; c.height = 116;
+    c.width = 280; c.height = 160;
     var g = c.getContext("2d");
     if (g) {
-      var x = 28, y = 22, w = 104, h = 71, r = 15;
+      var x = 24, y = 24, w = 232, h = 112, r = 22;
       function rr(rx, ry, rw, rh, rad) {
         g.beginPath();
         g.moveTo(rx + rad, ry);
@@ -1433,36 +1461,59 @@ html{scroll-behavior:auto}
         g.arcTo(rx, ry, rx + rw, ry, rad);
         g.closePath();
       }
-      g.shadowColor = color; g.shadowBlur = 26;
-      g.fillStyle = color; rr(x, y, w, h, r); g.fill();
+      g.shadowColor = label.color; g.shadowBlur = 20;
+      g.fillStyle = label.solid ? label.color : "#0d0f33";
+      rr(x, y, w, h, r); g.fill();
       g.shadowBlur = 0;
-      var grad = g.createLinearGradient(0, y, 0, y + h);
-      grad.addColorStop(0, "rgba(255,255,255,0.55)");
-      grad.addColorStop(0.42, "rgba(255,255,255,0.08)");
-      grad.addColorStop(1, "rgba(7,8,24,0.28)");
-      g.fillStyle = grad; rr(x, y, w, h, r); g.fill();
-      g.strokeStyle = "rgba(255,255,255,0.65)"; g.lineWidth = 2.5;
-      rr(x + 2, y + 2, w - 4, h - 4, r - 2); g.stroke();
+      if (!label.solid) {
+        var grad = g.createLinearGradient(0, y, 0, y + h);
+        grad.addColorStop(0, "rgba(255,255,255,0.14)");
+        grad.addColorStop(0.45, "rgba(255,255,255,0.02)");
+        grad.addColorStop(1, "rgba(7,8,24,0.35)");
+        g.fillStyle = grad; rr(x, y, w, h, r); g.fill();
+      }
+      g.strokeStyle = label.solid ? "rgba(20,16,56,0.35)" : label.color;
+      g.lineWidth = 3; rr(x + 2, y + 2, w - 4, h - 4, r - 2); g.stroke();
+      g.textAlign = "center"; g.textBaseline = "middle";
+      var bigSize = 42;
+      g.font = "800 " + bigSize + "px Archivo, sans-serif";
+      var measured = g.measureText(label.big).width;
+      if (measured > 204) {
+        bigSize = Math.max(24, Math.floor(bigSize * (204 / measured)));
+        g.font = "800 " + bigSize + "px Archivo, sans-serif";
+      }
+      g.fillStyle = label.solid ? "#141038" : "#ffffff";
+      g.fillText(label.big, 140, y + 42);
+      try { g.letterSpacing = "3px"; } catch (e) {}
+      var smallSize = 20;
+      g.font = "700 " + smallSize + "px 'Spline Sans Mono', monospace";
+      var smallMeasured = g.measureText(label.small).width + label.small.length * 3;
+      if (smallMeasured > 208) {
+        smallSize = Math.max(13, Math.floor(smallSize * (208 / smallMeasured)));
+        try { g.letterSpacing = "1px"; } catch (e) {}
+        g.font = "700 " + smallSize + "px 'Spline Sans Mono', monospace";
+      }
+      g.fillStyle = label.solid ? "rgba(20,16,56,0.85)" : label.color;
+      g.fillText(label.small, 140, y + 82);
+      try { g.letterSpacing = "0px"; } catch (e) {}
     }
-    spriteCache[color] = c;
+    spriteCache[key] = c;
     return c;
   }
-  function drawGlowCard(ctx, color, x, y, cw, rot, alpha) {
-    var dw = cw * (160 / 104), dh = dw * (116 / 160);
+  function drawLabelCard(ctx, label, x, y, cw, rot) {
+    var dw = cw * (280 / 232), dh = dw * (160 / 280);
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot);
-    ctx.globalAlpha = Math.min(1, alpha);
-    ctx.drawImage(glowSprite(color), -dw / 2, -dh / 2, dw, dh);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(labelSprite(label), -dw / 2, -dh / 2, dw, dh);
     ctx.restore();
   }
   (function cardField() {
     var canvas = document.getElementById("card-field");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    /* Low-tier phones get FEWER cards, never a frozen still. */
-    var lowTier = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
-    var cards = [], raf = 0, visible = true, lastW = 0, lastH = 0;
+    var cards = [], sparkles = [], raf = 0, visible = true, lastW = 0, lastH = 0;
     var start = performance.now();
     var lastScroll = window.scrollY, vel = 0;
     var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -1474,40 +1525,77 @@ html{scroll-behavior:auto}
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = lowTier ? 230 : w < 640 ? 300 : w < 1024 ? 325 : 350;
-      var vh = window.innerHeight;
-      var cx = w * 0.5, cy = Math.max(320, Math.min(460, h * 0.38));
-      var rx = w * 0.49, ry = w < 640 ? 300 : 345;
-      var firstView = Math.min(h, vh * 1.15);
-      cards = Array.from({ length: count }, function (_, i) {
-        var t = i / count;
-        var tier = Math.min(5, Math.floor(Math.sqrt(t) * 6));
-        var angle = i * 2.399963 + tier * 0.35;
-        var rf = 0.15 + 0.85 * Math.pow(t, 0.65);
-        var ax = cx + Math.cos(angle) * rx * rf + (Math.random() - 0.5) * 16;
-        var ay = cy + Math.sin(angle) * ry * rf + (Math.random() - 0.5) * 16;
-        var edge = Math.random() < 0.45;
+      var labels = CARD_LABELS.slice(0, w < 640 ? 14 : w < 1024 ? 18 : 22);
+      /* Cards only in clear zones, never behind text: bands between hero
+         blocks on phone/tablet; top band + side columns + bottom band on
+         desktop. Measured via offsetTop (Reveal transforms skew rects). */
+      var rel = function (el) {
+        if (!el) return null;
+        var top = 0, node = el;
+        while (node && node !== parent) { top += node.offsetTop; node = node.offsetParent; }
+        return { top: top, bottom: top + el.offsetHeight };
+      };
+      var pill = rel(parent.querySelector(".adm-pill"));
+      var h1 = rel(parent.querySelector("h1"));
+      var body = rel(parent.querySelector(".hero-sub"));
+      var cta = rel(parent.querySelector('a[href="#admissions"]'));
+      var photo = rel(parent.querySelector("img"));
+      var bandYs = [
+        pill ? Math.max(38, pill.top - 46) : 48,
+        h1 && body ? (h1.bottom + body.top) / 2 : 420,
+        body && cta ? (body.bottom + cta.top) / 2 : 680,
+        photo ? photo.top - 44 : h - 140
+      ];
+      var perBand = w < 640 ? [4, 4, 3, 3] : [5, 5, 4, 4];
+      function bandOf(i) {
+        var acc = 0;
+        for (var b = 0; b < perBand.length; b++) { acc += perBand[b]; if (i < acc) return b; }
+        return perBand.length - 1;
+      }
+      var sideTop = (pill ? pill.top : 96) + 36;
+      var sideBottom = (photo ? photo.top : h - 200) - 120;
+      function zonePos(i) {
+        if (i < 4) return { x: w * (0.22 + i * 0.187), y: bandYs[0] };
+        if (i < 10) return { x: 88, y: sideTop + ((i - 4) / 5) * (sideBottom - sideTop) };
+        if (i < 16) return { x: w - 88, y: sideTop + ((i - 10) / 5) * (sideBottom - sideTop) + 34 };
+        return { x: w * (0.12 + (i - 16) * 0.152), y: (photo ? photo.top : h - 140) - 42 };
+      }
+      cards = labels.map(function (label, i) {
+        var ax, ay;
+        if (w >= 1024) {
+          var zp = zonePos(i); ax = zp.x; ay = zp.y;
+        } else {
+          var b = bandOf(i), n = perBand[b];
+          var k = i - perBand.slice(0, b).reduce(function (sum, v) { return sum + v; }, 0);
+          ax = Math.min(w - 52, Math.max(52, ((k + 0.5) / n) * w + (b % 2 ? 12 : -8)));
+          ay = (bandYs[b] || 220) + (k % 2 ? 7 : -7);
+        }
+        var edge = Math.random() < 0.72;
         var ox = edge
-          ? (Math.random() < 0.5 ? Math.random() * w * 0.24 : w * (0.76 + Math.random() * 0.24))
-          : w * (0.02 + Math.random() * 0.96);
-        var oy = Math.random() < 0.65
-          ? 24 + Math.random() * Math.max(120, firstView - 48)
-          : firstView + Math.random() * Math.max(60, h - firstView - 30);
-        var z = 0.5 + Math.random() * 0.85;
-        var cw = (15 + Math.random() * 30) * z;
+          ? (Math.random() < 0.5 ? 58 + Math.random() * w * 0.16 : w * (0.84 + Math.random() * 0.16) - 58)
+          : 58 + Math.random() * Math.max(60, w - 116);
+        var oy = 50 + Math.random() * Math.max(160, h - 110);
+        var z = w < 1024 ? 0.82 + Math.random() * 0.24 : 0.88 + Math.random() * 0.22;
+        var base = w < 640 ? 80 : w < 1024 ? 96 : 108;
         return {
-          ax: ax, ay: ay, ox: ox, oy: oy, w: cw, z: z,
-          rot: (Math.random() - 0.5) * 0.7,
+          ax: ax, ay: ay, ox: ox, oy: oy,
+          w: (base + (i % 3) * (w < 1024 ? 7 : 10)) * z, z: z,
+          rot: (Math.random() - 0.5) * 0.16,
           rotDir: Math.random() > 0.5 ? 1 : -1,
-          color: tier === 0 ? "#ffe04a" : PALETTE[i % PALETTE.length],
-          alpha: 0.55 + Math.random() * 0.45,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.55 + Math.random() * 0.85,
-          glyph: i % 23 === 0 && cw > 24 ? GLYPHS[Math.floor(i / 23) % GLYPHS.length] : "",
-          circle: i % 11 === 0,
-          seed: Math.random()
+          speed: 0.5 + Math.random() * 0.6,
+          seed: Math.random(), label: label
         };
       }).sort(function (a, b) { return a.z - b.z; });
+      sparkles = Array.from({ length: w < 640 ? 55 : 85 }, function (_, i) {
+        return {
+          x: Math.random() * w, y: Math.random() * h,
+          r: 1 + Math.random() * 1.8,
+          color: PALETTE[i % PALETTE.length],
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.6 + Math.random() * 1.2
+        };
+      });
     }
     function draw(now) {
       var parent = canvas.parentElement;
@@ -1521,74 +1609,42 @@ html{scroll-behavior:auto}
       var openDist = Math.max(320, Math.min(540, vh * 0.62));
       var scrollOpen = reduced ? 0 : Math.min(1, Math.max(0, (scrollTop - 16) / openDist));
       var introP = reduced ? 1 : Math.min(1, (now - start) / 900);
-      var introOpen = (1 - (1 - Math.pow(1 - introP, 3))) * 0.32;
+      var introOpen = (1 - (1 - Math.pow(1 - introP, 3))) * 0.35;
       var open = Math.max(scrollOpen, introOpen);
       pointer.x += (pointer.tx - pointer.x) * 0.045;
       pointer.y += (pointer.ty - pointer.y) * 0.045;
       var time = now / 1000;
-      var cx = w * 0.5, cy = Math.max(320, Math.min(460, h * 0.38));
-      var coreR = (w < 640 ? 240 : 380) * (0.75 + open * 0.55) * (reduced ? 1 : 1 + Math.sin(time * 1.6) * 0.05);
+      var cx = w * 0.5, cy = w < 640 ? 270 : 395;
+      var coreR = (w < 640 ? 230 : 360) * (0.8 + open * 0.5);
       var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
-      core.addColorStop(0, "rgba(77,87,255," + (0.42 * (1 - open * 0.45)) + ")");
-      core.addColorStop(0.55, "rgba(255,141,189," + (0.16 * (1 - open * 0.45)) + ")");
+      core.addColorStop(0, "rgba(77,87,255," + (0.24 * (1 - open * 0.5)) + ")");
+      core.addColorStop(0.55, "rgba(255,141,189," + (0.09 * (1 - open * 0.5)) + ")");
       core.addColorStop(1, "rgba(77,87,255,0)");
       ctx.fillStyle = core;
       ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR * 2);
-      function pos(c) {
-        var lp = Math.min(1, Math.max(0, (open - c.seed * 0.22) / 0.78));
-        var e = 1 + 2.4 * Math.pow(lp - 1, 3) + 1.4 * Math.pow(lp - 1, 2);
-        var floatAmp = reduced ? 0 : 1;
-        return {
-          e: e,
-          x: c.ax + (c.ox - c.ax) * e
-            + Math.cos(time * c.speed * 0.9 + c.phase) * (5 + 8 * e) * c.z * floatAmp
-            + pointer.x * 36 * c.z + velClamped * 0.3 * c.z,
-          y: c.ay + (c.oy - c.ay) * e
-            + Math.sin(time * c.speed + c.phase) * (9 + 11 * e) * c.z * floatAmp
-            + pointer.y * 24 * c.z
-            + Math.min(scrollTop, 700) * 0.3 * c.z * Math.min(1, Math.max(0, e))
-        };
-      }
-      if (open < 0.5) {
+      sparkles.forEach(function (s) {
+        var tw = reduced ? 0.5 : 0.3 + 0.45 * (0.5 + 0.5 * Math.sin(time * s.speed + s.phase));
         ctx.save();
-        ctx.strokeStyle = "#a5adff"; ctx.lineWidth = 1;
-        ctx.globalAlpha = (0.5 - open) * 0.9;
-        ctx.beginPath();
-        for (var i = 0; i + 7 < cards.length; i += 5) {
-          var pa = pos(cards[i]), pb = pos(cards[i + 7]);
-          ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y);
-        }
-        ctx.stroke(); ctx.restore();
-      }
+        ctx.globalAlpha = tw; ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(s.x + pointer.x * 8, s.y + pointer.y * 6, s.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
       cards.forEach(function (c) {
-        var p = pos(c);
-        if (p.x < -90 || p.x > w + 90 || p.y < -90 || p.y > h + 90) return;
-        var e = Math.min(1, Math.max(0, p.e));
-        var scale = (0.82 + 0.38 * e) * (reduced ? 1 : 1 + Math.sin(time * 1.3 + c.phase) * 0.05);
-        var cw = c.w * scale;
-        var rot = c.rot * (0.6 + 0.7 * e) + e * c.rotDir * 0.85
-          + (reduced ? 0 : Math.sin(time * 0.7 + c.phase) * 0.1)
-          + velClamped * 0.0018 * c.z;
-        var alpha = c.alpha * (1 - 0.16 * e);
-        if (c.circle) {
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, alpha);
-          ctx.shadowColor = c.color; ctx.shadowBlur = 16 * c.z;
-          ctx.fillStyle = c.color;
-          ctx.beginPath(); ctx.arc(p.x, p.y, cw / 3.2, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-        } else {
-          drawGlowCard(ctx, c.color, p.x, p.y, cw, rot, alpha);
-        }
-        if (c.glyph) {
-          ctx.save();
-          ctx.translate(p.x, p.y); ctx.rotate(rot);
-          ctx.globalAlpha = 0.95; ctx.fillStyle = "#0a0c2e";
-          ctx.font = "800 " + Math.max(10, cw * 0.38) + "px Archivo, sans-serif";
-          ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(c.glyph, 0, 1);
-          ctx.restore();
-        }
+        var lp = Math.min(1, Math.max(0, (open - c.seed * 0.2) / 0.8));
+        var e = 1 + 2.2 * Math.pow(lp - 1, 3) + 1.2 * Math.pow(lp - 1, 2);
+        var floatAmp = reduced ? 0 : 1;
+        var x = c.ax + (c.ox - c.ax) * e
+          + Math.cos(time * c.speed * 0.9 + c.phase) * 5 * c.z * floatAmp
+          + pointer.x * 14 * c.z + velClamped * 0.15 * c.z;
+        var y = c.ay + (c.oy - c.ay) * e
+          + Math.sin(time * c.speed + c.phase) * 7 * c.z * floatAmp
+          + pointer.y * 10 * c.z
+          + Math.min(scrollTop, 700) * 0.18 * c.z * Math.min(1, Math.max(0, e));
+        if (x < -110 || x > w + 110 || y < -80 || y > h + 80) return;
+        var ec = Math.min(1, Math.max(0, e));
+        var cw = c.w * (0.94 + 0.12 * ec);
+        var rot = c.rot + ec * c.rotDir * 0.07 + (reduced ? 0 : Math.sin(time * 0.7 + c.phase) * 0.035);
+        drawLabelCard(ctx, c.label, x, y, cw, rot);
       });
     }
     function loop(now) {
@@ -1597,6 +1653,7 @@ html{scroll-behavior:auto}
     }
     build();
     if (reduced) draw(performance.now()); else raf = requestAnimationFrame(loop);
+    setTimeout(function () { build(); if (reduced) draw(performance.now()); }, 550);
     new ResizeObserver(function () {
       var parent = canvas.parentElement;
       if (Math.abs(parent.clientWidth - lastW) > 40 || Math.abs(parent.clientHeight - lastH) > 160) {
@@ -1610,7 +1667,7 @@ html{scroll-behavior:auto}
     }, { passive: true });
   })();
 
-  /* ---------- footer glowing-card wave (leher) ---------- */
+  /* ---------- footer labelled-card wave (leher) ---------- */
   (function footerWave() {
     var canvas = document.getElementById("footer-wave");
     if (!canvas) return;
@@ -1623,18 +1680,17 @@ html{scroll-behavior:auto}
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var perRow = w < 640 ? 22 : 34;
+      var perRow = w < 640 ? 4 : 8;
       cards = [];
-      for (var row = 0; row < 4; row++) {
+      for (var row = 0; row < 3; row++) {
         for (var i = 0; i < perRow; i++) {
           cards.push({
-            x: (i + Math.random() * 0.7) / perRow, row: row,
-            w: 16 + Math.random() * 28,
-            color: PALETTE[(i + row * 2) % PALETTE.length],
+            x: (i + 0.5 + (row % 2) * 0.35) / perRow, row: row,
+            w: (w < 640 ? 82 : 118) + ((i + row) % 3) * 9,
             phase: Math.random() * Math.PI * 2,
-            speed: 0.7 + Math.random() * 0.9,
-            rot: (Math.random() - 0.5) * 0.8,
-            alpha: 0.55 + Math.random() * 0.45
+            speed: 0.7 + Math.random() * 0.7,
+            rot: (Math.random() - 0.5) * 0.14,
+            label: CARD_LABELS[(i * 3 + row * 5) % CARD_LABELS.length]
           });
         }
       }
@@ -1645,13 +1701,13 @@ html{scroll-behavior:auto}
       ctx.clearRect(0, 0, w, h);
       var time = now / 1000;
       cards.forEach(function (c) {
-        var baseY = h * (0.2 + c.row * 0.21);
+        var baseY = h * (0.16 + c.row * 0.34);
         var wave = reduced
-          ? Math.sin(c.x * Math.PI * 4 + c.row * 1.1) * (16 + c.row * 6)
-          : Math.sin(c.x * Math.PI * 4 + time * 1.7 + c.row * 1.1) * (16 + c.row * 6);
-        var bob = reduced ? 0 : Math.sin(time * c.speed + c.phase) * 9;
-        var rot = c.rot + (reduced ? 0 : Math.sin(time * 0.85 + c.phase) * 0.18);
-        drawGlowCard(ctx, c.color, c.x * w, baseY + wave + bob, c.w, rot, c.alpha);
+          ? Math.sin(c.x * Math.PI * 3 + c.row * 1.2) * 13
+          : Math.sin(c.x * Math.PI * 3 + time * 1.5 + c.row * 1.2) * 13;
+        var bob = reduced ? 0 : Math.sin(time * c.speed + c.phase) * 6;
+        var rot = c.rot + (reduced ? 0 : Math.sin(time * 0.8 + c.phase) * 0.04);
+        drawLabelCard(ctx, c.label, c.x * w, baseY + wave + bob, c.w, rot);
       });
     }
     function loop(now) {
@@ -1663,6 +1719,7 @@ html{scroll-behavior:auto}
     new ResizeObserver(function () { build(); if (reduced) draw(performance.now()); }).observe(canvas.parentElement);
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
   })();
+
 })();
 </script>
 </body>
