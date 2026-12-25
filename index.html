@@ -356,6 +356,21 @@ html{scroll-behavior:auto}
 .word{opacity:1}
 .pop-in{animation:none}
 }
+
+.page-hero{position:relative;overflow:hidden;padding:3.5rem 0 1rem}
+.page-hero h1{font-size:clamp(2.6rem,8vw,4.5rem);font-weight:900;line-height:.95;letter-spacing:-.02em;max-width:48rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem;position:relative}
+.float-chip{display:inline-flex;flex-direction:column;align-items:center;border:2px solid;border-radius:1rem;padding:.8rem 1.25rem;background:#0d0f33;box-shadow:0 14px 36px rgba(7,8,24,.55)}
+.float-chip b{font-size:1.1rem;font-weight:800;line-height:1;color:#fff}
+.float-chip span{margin-top:.4rem;font-family:'Spline Sans Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.22em}
+.float-chip.solid b{color:#141038}
+.explore-grid{display:grid;gap:1.25rem;margin-top:3rem}
+@media(min-width:640px){.explore-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.explore-grid{grid-template-columns:repeat(3,1fr)}}
+.explore-card{display:block;height:100%;border:1px solid var(--border);border-radius:1.75rem;background:var(--surface);padding:1.75rem;transition:border-color .3s,transform .3s}
+.explore-card:hover{border-color:var(--peri);transform:translateY(-4px)}
+nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(27,35,216,.55)}
+.mobile-nav a.active{border-color:var(--yellow)!important;color:var(--yellow)}
 </style>
 </head>
 <body>
@@ -363,7 +378,7 @@ html{scroll-behavior:auto}
 
 <header>
   <div class="header-pill">
-    <a href="#home" class="logo" aria-label="EMPHSS Bawli — back to top">
+    <a href="index.html" class="logo" aria-label="EMPHSS Bawli — back to top">
       <span class="logo-badge" aria-hidden="true">E</span>
       <span style="min-width:0">
         <span class="logo-name">EMPHSS Bawli</span><br />
@@ -371,12 +386,12 @@ html{scroll-behavior:auto}
       </span>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#academics">Academics</a>
-      <a href="#facilities">Facilities</a><a href="#gallery">Gallery</a><a href="#notices">Notices</a>
-      <a href="#admissions">Admissions</a><a href="#contact">Contact</a>
+      <a href="index.html" class="active" aria-current="page">Home</a><a href="about.html">About</a><a href="academics.html">Academics</a>
+      <a href="facilities.html">Facilities</a><a href="gallery.html">Gallery</a><a href="notices.html">Notices</a>
+      <a href="admissions.html">Admissions</a><a href="contact.html">Contact</a>
     </nav>
     <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0">
-      <a href="#admissions" class="btn btn-yellow apply-btn">Apply Now</a>
+      <a href="admissions.html" class="btn btn-yellow apply-btn">Apply Now</a>
       <button type="button" id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -384,10 +399,10 @@ html{scroll-behavior:auto}
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
     <ul>
-      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
-      <li><a href="#academics">Academics</a></li><li><a href="#facilities">Facilities</a></li>
-      <li><a href="#gallery">Gallery</a></li><li><a href="#notices">Notices</a></li>
-      <li><a href="#admissions">Admissions</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li><li><a href="about.html">About</a></li>
+      <li><a href="academics.html">Academics</a></li><li><a href="facilities.html">Facilities</a></li>
+      <li><a href="gallery.html">Gallery</a></li><li><a href="notices.html">Notices</a></li>
+      <li><a href="admissions.html">Admissions</a></li><li><a href="contact.html">Contact</a></li>
     </ul>
     <a href="tel:+919797968278" style="margin-top:.75rem;display:flex;align-items:center;justify-content:center;gap:.5rem;border-radius:1rem;background:var(--yellow);padding:.9rem 1rem;font-weight:800;color:#141038">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -424,7 +439,7 @@ html{scroll-behavior:auto}
     </div>
     <div class="reveal" data-delay="350">
       <div class="hero-ctas">
-        <a href="#admissions" class="btn btn-yellow glow-cta magnetic">Apply for Admission
+        <a href="admissions.html" class="btn btn-yellow glow-cta magnetic">Apply for Admission
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="tel:+919797968278" aria-label="Call the school on +91 97979 68278" class="btn btn-ghost magnetic">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--peri)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -486,408 +501,12 @@ html{scroll-behavior:auto}
   <svg viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0 18 Q 75 2, 150 18 T 300 18 T 450 18 T 600 18 T 750 18 T 900 18 T 1050 18 T 1200 18" fill="none" stroke="#8f99ff" stroke-width="1.6"/><path d="M0 24 Q 75 10, 150 24 T 300 24 T 450 24 T 600 24 T 750 24 T 900 24 T 1050 24 T 1200 24" fill="none" stroke="#ff8dbd" stroke-width="1.2" opacity="0.7"/><circle cx="600" cy="18" r="4" fill="#ffe04a"/></svg>
 </div>
 
-<!-- ABOUT -->
-<section id="about" class="block" style="overflow:hidden">
-  <div class="glow" style="left:50%;top:0;transform:translateX(-50%);width:60rem;height:24rem;background:var(--accent);opacity:.15;filter:blur(130px)" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <div class="reveal">
-      <div class="sec-head"><p class="sec-index">01 · ABOUT THE SCHOOL</p><span class="sec-rule" aria-hidden="true"></span><span class="sec-diamond" aria-hidden="true"></span></div>
-      <h2>A school the hills of Rajouri trust</h2>
-    </div>
-    <div class="reveal">
-      <p class="word-reveal" id="word-reveal">Since 2002, English Medium Public Higher Secondary School has given the children of Bawli Saaj and Thanamandi one promise — Education for Excellence, from a child's first day in Nursery to the Class 12 board examination.</p>
-    </div>
-
-    <div class="reveal">
-      <div class="switcher" role="group" aria-label="Switch campus">
-        <button type="button" class="switch-btn active" data-campus="0" aria-pressed="true">Main Campus · Classes 5–12</button>
-        <button type="button" class="switch-btn" data-campus="1" aria-pressed="false">New Campus · Nursery – Class 5</button>
-      </div>
-    </div>
-    <div class="campus-grid">
-      <div class="reveal">
-        <article class="card spot tilt campus-card active" data-campus-card="0" data-tilt="6">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem">
-            <span class="icon-box c-yellow" style="width:3.5rem;height:3.5rem">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>
-            </span>
-            <span class="tag">Classes 5–12</span>
-          </div>
-          <h3 style="margin-top:1.5rem;font-size:1.7rem;font-weight:800;letter-spacing:-.01em">Main Campus</h3>
-          <p style="margin-top:.75rem;line-height:1.7;color:var(--dim)">The senior campus at Bawli Saaj, where students grow from middle school through secondary and higher secondary under JKBOSE.</p>
-        </article>
-      </div>
-      <div class="reveal" data-delay="120">
-        <article class="card spot tilt campus-card" data-campus-card="1" data-tilt="6">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem">
-            <span class="icon-box c-pink" style="width:3.5rem;height:3.5rem">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg>
-            </span>
-            <span class="tag">Nursery – Class 5</span>
-          </div>
-          <h3 style="margin-top:1.5rem;font-size:1.7rem;font-weight:800;letter-spacing:-.01em">New Campus</h3>
-          <p style="margin-top:.75rem;line-height:1.7;color:var(--dim)">A dedicated early-years campus where our youngest learners build strong foundations in reading, writing and number work.</p>
-        </article>
-      </div>
-    </div>
-
-    <div class="about-grid">
-      <div class="reveal">
-        <article class="card spot glance">
-          <h3 class="mono" style="font-size:.75rem;font-weight:700;letter-spacing:.25em;color:var(--peri)">AT A GLANCE</h3>
-          <ul>
-            <li><span>Board</span><span>JKBOSE</span></li>
-            <li><span>Classes</span><span>Nursery to Class 12</span></li>
-            <li><span>School hours</span><span>Mon–Sat · 8 AM – 3 PM</span></li>
-            <li><span>Location</span><span>Bawli Saaj, Thanamandi, Rajouri 185212</span></li>
-          </ul>
-        </article>
-      </div>
-      <div class="reveal" data-delay="100">
-        <article class="card spot tilt leader" data-tilt="8">
-          <span class="avatar" style="background:var(--accent)" aria-hidden="true">AB</span>
-          <h3 style="margin-top:1.25rem;font-size:1.25rem;font-weight:800">Ahtasham Bhatti</h3>
-          <p class="mono" style="margin-top:.25rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--peri)">Owner / Principal</p>
-          <p style="margin-top:.75rem;font-size:.875rem;line-height:1.7;color:var(--dim)">Leading EMPHSS Bawli with one goal — every child of this area deserves quality English-medium education close to home.</p>
-        </article>
-      </div>
-      <div class="reveal" data-delay="200">
-        <article class="card spot tilt leader" data-tilt="8">
-          <span class="avatar" style="background:#8a1c5c" aria-hidden="true">KL</span>
-          <h3 style="margin-top:1.25rem;font-size:1.25rem;font-weight:800">Khalid Latief</h3>
-          <p class="mono" style="margin-top:.25rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--peri)">School Incharge</p>
-          <p style="margin-top:.75rem;font-size:.875rem;line-height:1.7;color:var(--dim)">Looking after the day-to-day running of the school so teachers can teach and students can learn, every single day.</p>
-        </article>
-      </div>
-    </div>
-
-    <div class="reveal timeline">
-      <h3>OUR JOURNEY</h3>
-      <div class="tl-track">
-        <div class="tl-line" aria-hidden="true"></div>
-        <ol class="tl-list">
-          <li><span class="tl-dot" style="background:var(--peri);box-shadow:0 0 16px rgba(143,153,255,.9)" aria-hidden="true"></span>
-            <p class="tl-year c-peri">2002</p><h4>The school begins</h4>
-            <p>EMPHSS is founded at Bawli Saaj with one motto — Education for Excellence.</p></li>
-          <li><span class="tl-dot" style="background:var(--pink);box-shadow:0 0 16px rgba(255,141,189,.9)" aria-hidden="true"></span>
-            <p class="tl-year c-pink">Today</p><h4>600+ students strong</h4>
-            <p>Two campuses, 25 teachers, six buses and a library of 2000+ books.</p></li>
-          <li><span class="tl-dot" style="background:var(--yellow);box-shadow:0 0 16px rgba(255,224,74,.9)" aria-hidden="true"></span>
-            <p class="tl-year c-yellow">Now</p><h4>Admissions open</h4>
-            <p>Nursery to Class 12 admissions are open — send an enquiry or call the school office.</p></li>
-          <li><span class="tl-dot" style="background:#fff;box-shadow:0 0 16px rgba(255,255,255,.9)" aria-hidden="true"></span>
-            <p class="tl-year">2027</p><h4>Silver jubilee year</h4>
-            <p>25 years of EMPHSS — a quarter century of learning in Bawli Saaj.</p></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ACADEMICS -->
-<section id="academics" class="block">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="sec-head"><p class="sec-index">02 · ACADEMICS</p><span class="sec-rule" aria-hidden="true"></span><span class="sec-diamond" aria-hidden="true"></span></div>
-      <h2>One journey, Nursery to Class 12</h2>
-      <p class="sec-sub">Every stage is planned as one continuous path under the Jammu and Kashmir Board of School Education (JKBOSE) — school runs Monday to Saturday, 8 AM to 3 PM.</p>
-    </div>
-
-    <div class="reveal">
-      <div class="card spot stage-box">
-        <div class="glow" style="left:50%;top:0;transform:translateX(-50%);width:36rem;height:16rem;background:var(--accent);opacity:.2;filter:blur(100px)" aria-hidden="true"></div>
-        <div class="stage-grid">
-          <div>
-            <h3 style="font-size:1.7rem;font-weight:800;letter-spacing:-.01em">Descend the steps of learning</h3>
-            <p style="margin-top:.75rem;line-height:1.7;color:var(--dim)">Our design motif is a <strong style="color:var(--text)">bawli</strong> — a stepwell. Each level down is a stage of school, from a child's first day in Nursery to the light of Class 12 at the centre. Choose a stage to explore it.</p>
-            <div class="stage-btns" role="group" aria-label="Choose a school stage">
-              <button type="button" class="stage-btn active" data-stage="0" aria-pressed="true">Nursery – Class 5</button>
-              <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">Classes 6 – 10</button>
-              <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">Classes 11 – 12</button>
-            </div>
-            <div id="stage-detail" style="margin-top:1.75rem">
-              <p class="mono" id="stage-campus" style="font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--dim)">NEW CAMPUS</p>
-              <h4 id="stage-title" class="c-pink" style="margin-top:.5rem;font-size:1.25rem;font-weight:800">The first steps down</h4>
-              <p id="stage-text" style="margin-top:.5rem;line-height:1.7;color:var(--dim)">Our youngest learners start at the New Campus — phonics, handwriting, number sense and good habits, taught with patience and play. Class 5 bridges into the Main Campus.</p>
-            </div>
-          </div>
-          <div class="stepwell" aria-hidden="true">
-            <div class="glow" style="bottom:0;left:50%;transform:translateX(-50%);width:14rem;height:7rem;background:var(--yellow);opacity:.25;filter:blur(60px)"></div>
-            <div class="step-levels" id="step-levels">
-              <div class="step-level" style="width:100%"><span>NURSERY</span><span class="step-mark">◇</span></div>
-              <div class="step-level" style="width:87%"><span>CLASSES 1–5</span><span class="step-mark">◇</span></div>
-              <div class="step-level" style="width:74%"><span>CLASSES 6–8</span><span class="step-mark">◇</span></div>
-              <div class="step-level" style="width:61%"><span>CLASSES 9–10</span><span class="step-mark">◇</span></div>
-              <div class="step-level" style="width:48%"><span>CLASSES 11–12</span><span class="step-mark">◇</span></div>
-              <div class="step-core">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 22 9 12 14 2 9z"/><path d="M6 11.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8"/><path d="M22 9v6"/></svg>
-              </div>
-              <p class="mono" style="margin-top:.5rem;text-align:center;font-size:10px;letter-spacing:.22em;color:var(--dim)">EDUCATION FOR EXCELLENCE</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="journey">
-      <div class="journey-line" aria-hidden="true"></div>
-      <div class="journey-grid">
-        <div class="reveal"><article class="journey-item">
-          <span class="journey-icon c-pink"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
-          <div class="journey-card spot tilt" data-tilt="7">
-            <p class="campus-tag">NEW CAMPUS</p>
-            <h3 style="margin-top:.5rem;font-size:1.25rem;font-weight:800">Early Years</h3>
-            <p class="mono c-pink" style="margin-top:.25rem;font-size:.875rem;font-weight:700">Nursery – Class 5</p>
-            <p style="margin-top:.75rem;font-size:.875rem;line-height:1.7;color:var(--dim)">Phonics, handwriting, number sense and good habits — the foundation years, taught with patience and play.</p>
-          </div></article></div>
-        <div class="reveal" data-delay="130"><article class="journey-item">
-          <span class="journey-icon c-peri"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-          <div class="journey-card spot tilt" data-tilt="7">
-            <p class="campus-tag">MAIN CAMPUS</p>
-            <h3 style="margin-top:.5rem;font-size:1.25rem;font-weight:800">Middle School</h3>
-            <p class="mono c-peri" style="margin-top:.25rem;font-size:.875rem;font-weight:700">Classes 6–8</p>
-            <p style="margin-top:.75rem;font-size:.875rem;line-height:1.7;color:var(--dim)">Concepts deepen across languages, mathematics, science and social science as students learn to study independently.</p>
-          </div></article></div>
-        <div class="reveal" data-delay="260"><article class="journey-item">
-          <span class="journey-icon c-yellow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 22 9 12 14 2 9z"/><path d="M6 11.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8"/><path d="M22 9v6"/></svg></span>
-          <div class="journey-card spot tilt" data-tilt="7">
-            <p class="campus-tag">MAIN CAMPUS · JKBOSE</p>
-            <h3 style="margin-top:.5rem;font-size:1.25rem;font-weight:800">Secondary</h3>
-            <p class="mono c-yellow" style="margin-top:.25rem;font-size:.875rem;font-weight:700">Classes 9–10</p>
-            <p style="margin-top:.75rem;font-size:.875rem;line-height:1.7;color:var(--dim)">Focused preparation for the JKBOSE Class 10 board examination, with regular tests and revision built into the year.</p>
-          </div></article></div>
-        <div class="reveal" data-delay="390"><article class="journey-item">
-          <span class="journey-icon c-pink"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 5h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/><path d="M12 14v4M8.5 21h7M12 18v3"/></svg></span>
-          <div class="journey-card spot tilt" data-tilt="7">
-            <p class="campus-tag">MAIN CAMPUS · JKBOSE</p>
-            <h3 style="margin-top:.5rem;font-size:1.25rem;font-weight:800">Higher Secondary</h3>
-            <p class="mono c-pink" style="margin-top:.25rem;font-size:.875rem;font-weight:700">Classes 11–12</p>
-            <p style="margin-top:.75rem;font-size:.875rem;line-height:1.7;color:var(--dim)">The final step — Class 11 and 12 under JKBOSE, preparing students for board success and what comes after school.</p>
-          </div></article></div>
-      </div>
-    </div>
-
-    <div class="reveal">
-      <div class="result-band">
-        <div style="display:flex;align-items:center;gap:1rem;text-align:left">
-          <span style="position:relative;width:5rem;height:5rem;flex-shrink:0" aria-hidden="true">
-            <svg viewBox="0 0 80 80" style="width:100%;height:100%;transform:rotate(-90deg)">
-              <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,224,74,.18)" stroke-width="7"/>
-              <circle cx="40" cy="40" r="34" fill="none" stroke="#ffe04a" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="0" style="filter:drop-shadow(0 0 8px rgba(255,224,74,.8))"/>
-            </svg>
-            <span class="c-yellow" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900">100%</span>
-          </span>
-          <div>
-            <h3 style="font-size:1.4rem;font-weight:800">100% board results</h3>
-            <p style="margin-top:.25rem;color:var(--dim);line-height:1.65">Our students' board success is the result of steady teaching, regular testing and close attention to every child. <span class="mono" style="font-size:.75rem">(School-reported result.)</span></p>
-          </div>
-        </div>
-        <a href="#admissions" class="btn btn-yellow magnetic" style="flex-shrink:0;padding:.8rem 1.5rem">Join EMPHSS
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="ripple" aria-hidden="true">
-  <svg viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0 18 Q 75 2, 150 18 T 300 18 T 450 18 T 600 18 T 750 18 T 900 18 T 1050 18 T 1200 18" fill="none" stroke="#8f99ff" stroke-width="1.6"/><path d="M0 24 Q 75 10, 150 24 T 300 24 T 450 24 T 600 24 T 750 24 T 900 24 T 1050 24 T 1200 24" fill="none" stroke="#ff8dbd" stroke-width="1.2" opacity="0.7"/><circle cx="600" cy="18" r="4" fill="#ffe04a"/></svg>
-</div>
-
-<!-- FACILITIES -->
-<section id="facilities" class="block" style="overflow:hidden">
-  <div class="glow" style="right:-10rem;top:2.5rem;width:24rem;height:24rem;background:var(--accent);opacity:.2;filter:blur(120px)" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <div class="reveal">
-      <div class="sec-head"><p class="sec-index">03 · FACILITIES</p><span class="sec-rule" aria-hidden="true"></span><span class="sec-diamond" aria-hidden="true"></span></div>
-      <h2>Everything a student needs</h2>
-      <p class="sec-sub">The facilities our families actually use, every school day.</p>
-    </div>
-    <div class="fac-grid" id="fac-grid"></div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section id="gallery" class="block">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="sec-head"><p class="sec-index">04 · GALLERY</p><span class="sec-rule" aria-hidden="true"></span><span class="sec-diamond" aria-hidden="true"></span></div>
-      <h2>Our campus, in pictures</h2>
-      <p class="sec-sub">Real photographs of the school building at Bawli Saaj. Tap any photo to view it full screen.</p>
-    </div>
-    <div class="gal-grid" id="gal-grid"></div>
-  </div>
-</section>
-
-<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <div class="lb-head">
-    <p style="font-weight:700"><span id="lb-caption"></span> <span id="lb-count" class="mono" style="margin-left:.5rem;font-size:.75rem;color:var(--dim)"></span></p>
-    <button type="button" id="lb-close" class="lb-close" aria-label="Close photo viewer">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-  </div>
-  <div class="lb-body" id="lb-body">
-    <img id="lb-img" src="" alt="" />
-    <button type="button" id="lb-prev" class="lb-btn" style="left:.25rem" aria-label="Previous photo">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
-    </button>
-    <button type="button" id="lb-next" class="lb-btn" style="right:.25rem" aria-label="Next photo">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-    </button>
-  </div>
-  <div class="lb-dots" id="lb-dots"></div>
-</div>
-<!-- NOTICES -->
-<section id="notices" class="block" style="overflow:hidden">
-  <div class="glow" style="left:-10rem;top:6rem;width:24rem;height:24rem;background:var(--accent);opacity:.2;filter:blur(120px)" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <div class="reveal">
-      <div class="sec-head"><p class="sec-index">05 · NOTICE BOARD</p><span class="sec-rule" aria-hidden="true"></span><span class="sec-diamond" aria-hidden="true"></span></div>
-      <h2>Latest from the school office</h2>
-      <p class="sec-sub">Announcements for parents and students, published by the school.</p>
-    </div>
-    <div class="notices-col">
-      <div id="notice-tools" class="notice-tools" style="display:none">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-btn" data-filter="pinned" aria-pressed="false">Pinned</button>
-        <label class="sr-only" for="notice-search">Search notices</label>
-        <input id="notice-search" type="search" class="field notice-search" placeholder="Search notices…" />
-      </div>
-      <div id="notice-area" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ADMISSIONS -->
-<section id="admissions" class="block" style="overflow:hidden">
-  <div class="glow" style="left:50%;top:33%;transform:translateX(-50%);width:56rem;height:28rem;background:var(--accent);opacity:.2;filter:blur(140px)" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <div class="reveal">
-      <div class="sec-head"><p class="sec-index">06 · ADMISSIONS</p><span class="sec-rule" aria-hidden="true"></span><span class="sec-diamond" aria-hidden="true"></span></div>
-      <h2>Admissions are <span class="shimmer">open</span></h2>
-      <p class="sec-sub">Nursery to Class 12. Send an enquiry and the school office will call you back — or reach us directly on the phone.</p>
-    </div>
-    <div class="adm-grid">
-      <div style="display:flex;flex-direction:column;gap:1rem">
-        <div class="reveal"><div class="step-card spot tilt" data-tilt="6">
-          <span class="step-num" aria-hidden="true">1</span>
-          <div><h3 style="font-size:1.125rem;font-weight:800">Send an enquiry</h3>
-          <p style="margin-top:.25rem;font-size:.875rem;line-height:1.65;color:var(--dim)">Fill the form here, or simply call the school office.</p></div>
-        </div></div>
-        <div class="reveal" data-delay="110"><div class="step-card spot tilt" data-tilt="6">
-          <span class="step-num" aria-hidden="true">2</span>
-          <div><h3 style="font-size:1.125rem;font-weight:800">We call you back</h3>
-          <p style="margin-top:.25rem;font-size:.875rem;line-height:1.65;color:var(--dim)">The school office will contact you on your mobile number.</p></div>
-        </div></div>
-        <div class="reveal" data-delay="220"><div class="step-card spot tilt" data-tilt="6">
-          <span class="step-num" aria-hidden="true">3</span>
-          <div><h3 style="font-size:1.125rem;font-weight:800">Visit &amp; complete admission</h3>
-          <p style="margin-top:.25rem;font-size:.875rem;line-height:1.65;color:var(--dim)">Visit the campus at Bawli Saaj and the office will guide you through the rest.</p></div>
-        </div></div>
-        <div class="reveal" data-delay="340">
-          <a href="tel:+919797968278" class="talk-card" aria-label="Call the school on +91 97979 68278">
-            <span>
-              <span class="mono" style="display:block;font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--yellow)">PREFER TO TALK?</span>
-              <span style="display:block;margin-top:.4rem;font-size:1.5rem;font-weight:900;letter-spacing:-.01em">+91 97979 68278</span>
-              <span style="display:block;margin-top:.25rem;font-size:.875rem;color:var(--dim)">Mon–Sat · 8 AM – 3 PM</span>
-            </span>
-            <span style="width:3.5rem;height:3.5rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--yellow);color:#141038">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </span>
-          </a>
-        </div>
-      </div>
-
-      <div class="reveal" data-delay="140">
-        <div class="form-box spot">
-          <div class="orbit spin-slow" style="right:-5rem;top:-5rem;width:14rem;height:14rem;border:1px dashed rgba(255,224,74,.4);display:block" aria-hidden="true"></div>
-          <div class="glow" style="right:-4rem;top:-4rem;width:12rem;height:12rem;background:var(--accent);opacity:.3;filter:blur(70px)" aria-hidden="true"></div>
-
-          <div id="enquiry-success" class="success-box" role="status">
-            <span style="margin:0 auto;width:5rem;height:5rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,224,74,.14);color:var(--yellow)">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            </span>
-            <h3 style="margin-top:1.5rem;font-size:1.5rem;font-weight:800">Enquiry ready!</h3>
-            <p id="success-text" style="margin:0.75rem auto 0;max-width:24rem;line-height:1.7;color:var(--dim)"></p>
-            <p id="success-ref" class="mono" style="margin-top:1rem;font-size:.875rem;font-weight:700;letter-spacing:.15em;color:var(--yellow)"></p>
-            <p style="margin-top:.25rem;font-size:.75rem;color:var(--dim)">Keep this reference number for your enquiry.</p>
-            <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem">
-              <a id="success-whatsapp" href="#" target="_blank" rel="noreferrer" class="btn" style="padding:.8rem 1.5rem;background:rgba(110,231,183,.14);border:1px solid rgba(110,231,183,.5);color:#6ee7b7">Send on WhatsApp</a>
-              <button type="button" id="success-reset" class="btn btn-ghost" style="padding:.8rem 1.5rem">Send another enquiry</button>
-            </div>
-          </div>
-
-          <form id="enquiry-form" novalidate style="position:relative">
-            <h3 style="font-size:1.5rem;font-weight:800">Admission enquiry</h3>
-            <p style="margin-top:.4rem;font-size:.875rem;color:var(--dim)">Takes less than a minute. Your enquiry opens in WhatsApp, ready to send to the school office — or call us directly.</p>
-            <div class="form-grid">
-              <div>
-                <label class="flabel" for="student-name">Student name *</label>
-                <input id="student-name" class="field" maxlength="80" placeholder="e.g. Ayaan Bhatti" autocomplete="off" required />
-              </div>
-              <div>
-                <label class="flabel" for="class-applying">Class applying for *</label>
-                <select id="class-applying" class="field" required>
-                  <option value="" disabled selected>Choose a class</option>
-                </select>
-              </div>
-              <div>
-                <label class="flabel" for="parent-name">Parent / guardian name *</label>
-                <input id="parent-name" class="field" maxlength="80" placeholder="Your full name" autocomplete="name" required />
-              </div>
-              <div>
-                <label class="flabel" for="parent-phone">Mobile number *</label>
-                <input id="parent-phone" class="field" type="tel" inputmode="tel" maxlength="15" placeholder="10-digit mobile number" autocomplete="tel" required />
-              </div>
-              <div class="form-wide">
-                <label class="flabel" for="enquiry-message">Message <span style="font-weight:400;color:var(--dim)">(optional)</span></label>
-                <textarea id="enquiry-message" class="field" rows="3" maxlength="500" placeholder="Anything you want to ask the school office?" style="resize:none"></textarea>
-              </div>
-            </div>
-            <div class="honeypot" aria-hidden="true">
-              <label for="website-field">Website</label>
-              <input id="website-field" type="text" tabindex="-1" autocomplete="off" maxlength="200" />
-            </div>
-            <label class="consent" for="consent">
-              <input id="consent" type="checkbox" />
-              <span>I agree that EMPHSS Bawli may call me on this number about admission. Only the details above are collected — nothing more about my child.</span>
-            </label>
-            <p id="form-error" class="form-error" role="alert"></p>
-            <button type="submit" id="submit-btn" class="submit-btn glow-cta">Send enquiry
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <p style="margin-top:.9rem;text-align:center;font-size:.75rem;color:var(--dim)">Your details go only to the school office, for admission follow-up.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="block">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="sec-head"><p class="sec-index">07 · CONTACT</p><span class="sec-rule" aria-hidden="true"></span><span class="sec-diamond" aria-hidden="true"></span></div>
-      <h2>Come and see the school</h2>
-      <p class="sec-sub">The best way to know EMPHSS Bawli is to visit. We would be glad to show you around.</p>
-    </div>
-    <div class="contact-grid" id="contact-grid"></div>
-    <div class="reveal">
-      <div class="cta-banner">
-        <img src="assets/building-wide.jpg" alt="EMPHSS Bawli school building surrounded by green trees" loading="lazy" />
-        <div class="cta-grad" aria-hidden="true"></div>
-        <div class="cta-info">
-          <p class="mono" style="font-size:.75rem;font-weight:700;letter-spacing:.28em;color:var(--yellow)">ADMISSIONS OPEN</p>
-          <h3 style="margin-top:.75rem;max-width:28rem;font-size:2.1rem;font-weight:900;line-height:1.15;letter-spacing:-.01em">Give your child the EMPHSS start.</h3>
-          <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem">
-            <a href="#admissions" class="btn btn-yellow magnetic" style="padding:.8rem 1.5rem">Apply now
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="tel:+919797968278" aria-label="Call the school on +91 97979 68278" class="btn magnetic" style="padding:.8rem 1.5rem;border:1px solid rgba(255,255,255,.35);background:rgba(7,8,24,.55);color:#fff;backdrop-filter:blur(8px)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              +91 97979 68278</a>
-          </div>
-        </div>
-      </div>
-    </div>
+<section aria-label="Explore the website" class="wrap" style="padding-top:4rem;padding-bottom:4rem">
+  <p class="mono" style="font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--peri)">EXPLORE</p>
+  <h2 style="margin-top:1.25rem;font-size:clamp(2rem,6vw,3.5rem);font-weight:900;line-height:1.02;letter-spacing:-.02em">Everything about EMPHSS</h2>
+  <p style="margin-top:1.25rem;max-width:42rem;line-height:1.7;color:var(--dim)">Each part of the school has its own page — choose where you want to go.</p>
+  <div class="explore-grid">
+<a class="explore-card reveal" href="about.html"><h3 style="font-size:1.25rem;font-weight:800">About the School <span style="color:var(--yellow)">→</span></h3><p style="margin-top:.6rem;font-size:.875rem;line-height:1.65;color:var(--dim)">Two campuses, our leadership and the journey since 2002.</p></a><a class="explore-card reveal" href="academics.html"><h3 style="font-size:1.25rem;font-weight:800">Academics <span style="color:var(--yellow)">→</span></h3><p style="margin-top:.6rem;font-size:.875rem;line-height:1.65;color:var(--dim)">One journey from Nursery to Class 12 under JKBOSE.</p></a><a class="explore-card reveal" href="facilities.html"><h3 style="font-size:1.25rem;font-weight:800">Facilities <span style="color:var(--yellow)">→</span></h3><p style="margin-top:.6rem;font-size:.875rem;line-height:1.65;color:var(--dim)">Library of 2000+ books, six buses, 25 teachers and more.</p></a><a class="explore-card reveal" href="gallery.html"><h3 style="font-size:1.25rem;font-weight:800">Gallery <span style="color:var(--yellow)">→</span></h3><p style="margin-top:.6rem;font-size:.875rem;line-height:1.65;color:var(--dim)">Real photographs of our campus at Bawli Saaj.</p></a><a class="explore-card reveal" href="notices.html"><h3 style="font-size:1.25rem;font-weight:800">Notice Board <span style="color:var(--yellow)">→</span></h3><p style="margin-top:.6rem;font-size:.875rem;line-height:1.65;color:var(--dim)">Latest announcements from the school office.</p></a><a class="explore-card reveal" href="admissions.html"><h3 style="font-size:1.25rem;font-weight:800">Admissions Open <span style="color:var(--yellow)">→</span></h3><p style="margin-top:.6rem;font-size:.875rem;line-height:1.65;color:var(--dim)">Send an enquiry — the school office will call you back.</p></a>
   </div>
 </section>
 </main>
@@ -913,10 +532,10 @@ html{scroll-behavior:auto}
       <nav aria-label="Footer">
         <h3 class="mono" style="font-size:.75rem;font-weight:700;letter-spacing:.25em;color:var(--peri)">EXPLORE</h3>
         <ul class="footer-links">
-          <li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
-          <li><a href="#academics">Academics</a></li><li><a href="#facilities">Facilities</a></li>
-          <li><a href="#gallery">Gallery</a></li><li><a href="#notices">Notices</a></li>
-          <li><a href="#admissions">Admissions</a></li><li><a href="#contact">Contact</a></li>
+          <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+          <li><a href="academics.html">Academics</a></li><li><a href="facilities.html">Facilities</a></li>
+          <li><a href="gallery.html">Gallery</a></li><li><a href="notices.html">Notices</a></li>
+          <li><a href="admissions.html">Admissions</a></li><li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
       <div>
@@ -954,7 +573,7 @@ html{scroll-behavior:auto}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a>
     <a href="https://wa.me/919797968278?text=Hello%20EMPHSS%20Bawli%2C%20I%20want%20admission%20information." target="_blank" rel="noreferrer" aria-label="Message the school on WhatsApp" style="border:1px solid rgba(110,231,183,.5);background:rgba(110,231,183,.1);color:#6ee7b7">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
-    <a href="#admissions" style="background:var(--yellow);color:#141038">Enquire
+    <a href="admissions.html" style="background:var(--yellow);color:#141038">Enquire
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </div>
@@ -967,6 +586,29 @@ html{scroll-behavior:auto}
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PHONE = "+91 97979 68278";
+  /* Multi-page: create hidden stand-ins for elements that live on other
+     pages, so this shared script runs safely on every page. */
+  (function () {
+    var tags = {"card-field":"canvas","footer-wave":"canvas","hero-img":"img","lb-img":"img",
+      "class-applying":"select","notice-search":"input","website-field":"input","student-name":"input",
+      "parent-name":"input","parent-phone":"input","consent":"input","enquiry-message":"textarea",
+      "enquiry-form":"form","success-whatsapp":"a"};
+    var ids = ["year","marquee-track","stats-grid","fac-grid","gal-grid","lightbox","lb-caption","lb-count",
+      "lb-dots","lb-close","lb-prev","lb-next","lb-body","contact-grid","menu-btn","mobile-nav","word-reveal",
+      "stage-detail","stage-campus","stage-title","stage-text","step-levels","notice-area","notice-tools",
+      "form-error","enquiry-success","success-text","success-ref","success-reset","submit-btn",
+      "scroll-progress","depth-fill","depth-label","back-top"].concat(Object.keys(tags));
+    var box = document.createElement("div");
+    box.style.display = "none"; box.setAttribute("aria-hidden","true");
+    ids.forEach(function (id) {
+      if (!document.getElementById(id)) {
+        var el = document.createElement(tags[id] || "div");
+        el.id = id; box.appendChild(el);
+      }
+    });
+    document.body.appendChild(box);
+  })();
+
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* ---------- icons ---------- */
@@ -1538,7 +1180,7 @@ html{scroll-behavior:auto}
       var pill = rel(parent.querySelector(".adm-pill"));
       var h1 = rel(parent.querySelector("h1"));
       var body = rel(parent.querySelector(".hero-sub"));
-      var cta = rel(parent.querySelector('a[href="#admissions"]'));
+      var cta = rel(parent.querySelector('a[href="admissions.html"]'));
       var photo = rel(parent.querySelector("img"));
       var bandYs = [
         pill ? Math.max(38, pill.top - 46) : 48,
