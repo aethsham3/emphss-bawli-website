@@ -371,6 +371,43 @@ html{scroll-behavior:auto}
 .explore-card:hover{border-color:var(--peri);transform:translateY(-4px)}
 nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(27,35,216,.55)}
 .mobile-nav a.active{border-color:var(--yellow)!important;color:var(--yellow)}
+
+/* cyclone look (owner video) */
+:root{--bg:#04071c;--surface:#0a1030;--surface2:#101a44;--dim:#a9c3f5;--border:rgba(147,197,253,.28);--accent:#2563eb;--peri:#93c5fd}
+.hero-grid{display:grid;align-items:center;gap:.5rem;text-align:left}
+@media(min-width:1024px){.hero-grid{grid-template-columns:1.05fr 1fr}}
+.hero-inner{text-align:left;padding-top:1.75rem}
+@media(min-width:1024px){.hero-inner{padding-top:4rem}}
+.hero h1{text-transform:none;font-size:11.5vw;line-height:.95;color:#fff}
+@media(min-width:640px){.hero h1{font-size:4.5rem}}
+@media(min-width:1024px){.hero h1{font-size:6.2rem}}
+.hero-sub{margin:.75rem 0 0;font-size:15px;line-height:1.45;background:none;padding:0;backdrop-filter:none;color:#c7d7fe;max-width:36rem}
+.hero-ctas{justify-content:flex-start;margin-top:1rem}
+@media(min-width:1024px){.hero-ctas{margin-top:2rem}}
+.school-pill{background:none;padding:0;margin-top:1rem;letter-spacing:.3em}
+.cyclone-box{position:relative;height:16.5rem;margin-top:-.25rem}
+@media(min-width:640px){.cyclone-box{height:30rem}}
+@media(min-width:1024px){.cyclone-box{height:42rem;margin-top:0}}
+#card-field{position:absolute;inset:0;pointer-events:none}
+.page-cyclone{position:absolute;right:-6rem;top:-4rem;width:24rem;height:24rem;pointer-events:none}
+@media(min-width:640px){.page-cyclone{right:0;width:28rem;height:28rem}}
+.page-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,7,28,.92),rgba(4,7,28,.55) 46%,transparent 78%)}
+.float-chip{background:linear-gradient(180deg,#fff,#bfdbfe)!important;border-color:rgba(37,99,235,.55)!important}
+.float-chip b{color:#0b1e4b!important}
+.float-chip span{color:#1d4ed8!important}
+.scroll-cue{justify-content:flex-start}
+@media(max-width:639px){.scroll-cue,.telemetry{display:none}}
+.campus-strip{margin-top:2.5rem}
+
+/* funnel-mobile */
+.hero{background:radial-gradient(ellipse 75% 65% at 65% 42%,#10145a 0%,rgba(16,20,90,.55) 45%,#060718 78%)}
+.hero-grid{position:relative}
+.cyclone-box{position:absolute;right:0;top:0;height:100%;width:72%;opacity:.6;pointer-events:none}
+@media(min-width:1024px){.cyclone-box{position:relative;right:auto;top:auto;height:42rem;width:auto;opacity:1}}
+.hero-grid>div:first-child{position:relative;z-index:2;text-shadow:0 2px 22px rgba(6,7,24,.95)}
+@media(min-width:1024px){.hero-grid>div:first-child{text-shadow:none}}
+.marquee-wrap{background:var(--yellow)!important;color:#141038!important}
+.hero-grid::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,7,24,.88),rgba(6,7,24,.62) 52%,rgba(6,7,24,.12) 85%)}@media(min-width:1024px){.hero-grid::before{display:none}}/* hero-veil2 */
 </style>
 </head>
 <body>
@@ -419,6 +456,8 @@ nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba
 
 <main>
 <section class="page-hero">
+  <div class="page-cyclone" aria-hidden="true"><canvas id="card-field" class="mini"></canvas></div>
+  <div class="page-veil" aria-hidden="true"></div>
   <div class="glow" style="top:-8rem;left:50%;transform:translateX(-50%);width:52rem;height:20rem;background:var(--accent);opacity:.25;filter:blur(120px)" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="mono" style="font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--peri)"><a href="index.html" style="color:var(--peri)">HOME</a><span aria-hidden="true" style="margin:0 .5rem;color:var(--dim)">/</span><span style="color:var(--yellow)">ABOUT</span></p>
@@ -1099,232 +1138,178 @@ nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba
     { big: "Mon–Sat", small: "8 AM – 3 PM", color: "#a5adff" }
   ];
   var PALETTE = ["#a5adff", "#4d57ff", "#ffe04a", "#ff8dbd", "#7d88ff", "#e3e6ff"];
-  var spriteCache = {};
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { spriteCache = {}; });
-  function labelSprite(label) {
-    var key = label.big + "|" + label.small;
-    if (spriteCache[key]) return spriteCache[key];
-    var c = document.createElement("canvas");
-    c.width = 280; c.height = 160;
+/* ---------- cyclone of paper slips (owner video 2026-12-25) ----------
+     Hundreds of small light-blue/white paper slips swirling like a
+     cyclone right of the huge white headline; on scroll they spin out
+     and assemble into neat rows. Bigger labelled slips ride inside. */
+  var slipSprites = [], paperCache = {};
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { paperCache = {}; });
+  function rr(g, x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function slipSprite(variant) {
+    if (slipSprites[variant]) return slipSprites[variant];
+    var c = document.createElement("canvas"); c.width = 120; c.height = 80;
     var g = c.getContext("2d");
-    if (g) {
-      var x = 24, y = 24, w = 232, h = 112, r = 22;
-      function rr(rx, ry, rw, rh, rad) {
-        g.beginPath();
-        g.moveTo(rx + rad, ry);
-        g.arcTo(rx + rw, ry, rx + rw, ry + rh, rad);
-        g.arcTo(rx + rw, ry + rh, rx, ry + rh, rad);
-        g.arcTo(rx, ry + rh, rx, ry, rad);
-        g.arcTo(rx, ry, rx + rw, ry, rad);
-        g.closePath();
-      }
-      g.shadowColor = label.color; g.shadowBlur = 20;
-      g.fillStyle = label.solid ? label.color : "#0d0f33";
-      rr(x, y, w, h, r); g.fill();
-      g.shadowBlur = 0;
-      if (!label.solid) {
-        var grad = g.createLinearGradient(0, y, 0, y + h);
-        grad.addColorStop(0, "rgba(255,255,255,0.14)");
-        grad.addColorStop(0.45, "rgba(255,255,255,0.02)");
-        grad.addColorStop(1, "rgba(7,8,24,0.35)");
-        g.fillStyle = grad; rr(x, y, w, h, r); g.fill();
-      }
-      g.strokeStyle = label.solid ? "rgba(20,16,56,0.35)" : label.color;
-      g.lineWidth = 3; rr(x + 2, y + 2, w - 4, h - 4, r - 2); g.stroke();
-      g.textAlign = "center"; g.textBaseline = "middle";
-      var bigSize = 42;
-      g.font = "800 " + bigSize + "px Archivo, sans-serif";
-      var measured = g.measureText(label.big).width;
-      if (measured > 204) {
-        bigSize = Math.max(24, Math.floor(bigSize * (204 / measured)));
-        g.font = "800 " + bigSize + "px Archivo, sans-serif";
-      }
-      g.fillStyle = label.solid ? "#141038" : "#ffffff";
-      g.fillText(label.big, 140, y + 42);
-      try { g.letterSpacing = "3px"; } catch (e) {}
-      var smallSize = 20;
-      g.font = "700 " + smallSize + "px 'Spline Sans Mono', monospace";
-      var smallMeasured = g.measureText(label.small).width + label.small.length * 3;
-      if (smallMeasured > 208) {
-        smallSize = Math.max(13, Math.floor(smallSize * (208 / smallMeasured)));
-        try { g.letterSpacing = "1px"; } catch (e) {}
-        g.font = "700 " + smallSize + "px 'Spline Sans Mono', monospace";
-      }
-      g.fillStyle = label.solid ? "rgba(20,16,56,0.85)" : label.color;
-      g.fillText(label.small, 140, y + 82);
-      try { g.letterSpacing = "0px"; } catch (e) {}
-    }
-    spriteCache[key] = c;
-    return c;
+    var tints = [["#ffffff","#e0e7ff"],["#f5f3ff","#c7d2fe"],["#eef2ff","#a5b4fc"],["#ffffff","#dbeafe"],
+      ["#e5e7eb","#9ca3af"],["#ede9fe","#c4b5fd"],["#f8fafc","#bfdbfe"],["#e0e7ff","#93c5fd"]];
+    var t = tints[variant % 8];
+    var grad = g.createLinearGradient(0, 0, 0, 80);
+    grad.addColorStop(0, t[0]); grad.addColorStop(1, t[1]);
+    g.shadowColor = "rgba(96,165,250,0.9)"; g.shadowBlur = 10;
+    g.fillStyle = grad; rr(g, 6, 6, 108, 68, 2); g.fill();
+    g.shadowBlur = 0;
+    g.strokeStyle = "rgba(37,99,235,0.45)"; g.lineWidth = 1.6; rr(g, 6.8, 6.8, 106.4, 66.4, 2); g.stroke();
+    g.fillStyle = "rgba(30,64,175,0.75)"; rr(g, 14, 13, 34 + (variant % 3) * 10, 6, 3); g.fill();
+    g.fillStyle = "rgba(30,58,138,0.5)";
+    var widths = [88, 72, 82, 58];
+    for (var i = 0; i < 4; i++) { rr(g, 14, 27 + i * 11, widths[(i + variant) % 4] - (i === 3 ? 18 : 0), 4.4, 2.2); g.fill(); }
+    slipSprites[variant] = c; return c;
   }
-  function drawLabelCard(ctx, label, x, y, cw, rot) {
-    var dw = cw * (280 / 232), dh = dw * (160 / 280);
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.globalAlpha = 1;
-    ctx.drawImage(labelSprite(label), -dw / 2, -dh / 2, dw, dh);
-    ctx.restore();
+  function paperLabelSprite(label) {
+    var key = label.big + "|" + label.small;
+    if (paperCache[key]) return paperCache[key];
+    var c = document.createElement("canvas"); c.width = 280; c.height = 160;
+    var g = c.getContext("2d");
+    var grad = g.createLinearGradient(0, 24, 0, 136);
+    grad.addColorStop(0, label.solid ? "#ffe04a" : "#ffffff");
+    grad.addColorStop(1, label.solid ? "#facc15" : "#bfdbfe");
+    g.shadowColor = "rgba(96,165,250,0.95)"; g.shadowBlur = 22;
+    g.fillStyle = grad; rr(g, 24, 24, 232, 112, 16); g.fill();
+    g.shadowBlur = 0;
+    g.strokeStyle = "rgba(37,99,235,0.55)"; g.lineWidth = 3; rr(g, 26, 26, 228, 108, 15); g.stroke();
+    g.fillStyle = "rgba(30,58,138,0.35)";
+    rr(g, 44, 116, 120, 5, 2.5); g.fill(); rr(g, 44, 126, 84, 5, 2.5); g.fill();
+    g.textAlign = "center"; g.textBaseline = "middle";
+    var bigSize = 44; g.font = "800 " + bigSize + "px Archivo, sans-serif";
+    var m = g.measureText(label.big).width;
+    if (m > 204) { bigSize = Math.max(24, Math.floor(bigSize * (204 / m))); g.font = "800 " + bigSize + "px Archivo, sans-serif"; }
+    g.fillStyle = "#0b1e4b"; g.fillText(label.big, 140, 62);
+    try { g.letterSpacing = "3px"; } catch (e) {}
+    var smallSize = 19; g.font = "700 " + smallSize + "px 'Spline Sans Mono', monospace";
+    var sm = g.measureText(label.small).width + label.small.length * 3;
+    if (sm > 208) { smallSize = Math.max(12, Math.floor(smallSize * (208 / sm))); try { g.letterSpacing = "1px"; } catch (e) {} g.font = "700 " + smallSize + "px 'Spline Sans Mono', monospace"; }
+    g.fillStyle = "#1d4ed8"; g.fillText(label.small, 140, 98);
+    try { g.letterSpacing = "0px"; } catch (e) {}
+    paperCache[key] = c; return c;
   }
-  (function cardField() {
+(function cyclone() {
     var canvas = document.getElementById("card-field");
-    if (!canvas) return;
+    if (!canvas || !canvas.parentElement || canvas.parentElement.style.display === "none") return;
+    var mini = canvas.classList.contains("mini");
     var ctx = canvas.getContext("2d");
-    var cards = [], sparkles = [], raf = 0, visible = true, lastW = 0, lastH = 0;
-    var start = performance.now();
-    var lastScroll = window.scrollY, vel = 0;
+    var slips = [], visible = true, lastW = 0, lastH = 0;
     var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     function build() {
       var parent = canvas.parentElement;
       var w = parent.clientWidth, h = parent.clientHeight;
+      if (!w || !h) return;
       lastW = w; lastH = h;
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var labels = CARD_LABELS.slice(0, w < 640 ? 14 : w < 1024 ? 18 : 22);
-      /* Cards only in clear zones, never behind text: bands between hero
-         blocks on phone/tablet; top band + side columns + bottom band on
-         desktop. Measured via offsetTop (Reveal transforms skew rects). */
-      var rel = function (el) {
-        if (!el) return null;
-        var top = 0, node = el;
-        while (node && node !== parent) { top += node.offsetTop; node = node.offsetParent; }
-        return { top: top, bottom: top + el.offsetHeight };
-      };
-      var pill = rel(parent.querySelector(".adm-pill"));
-      var h1 = rel(parent.querySelector("h1"));
-      var body = rel(parent.querySelector(".hero-sub"));
-      var cta = rel(parent.querySelector('a[href="admissions.html"]'));
-      var photo = rel(parent.querySelector("img"));
-      var bandYs = [
-        pill ? Math.max(38, pill.top - 46) : 48,
-        h1 && body ? (h1.bottom + body.top) / 2 : 420,
-        body && cta ? (body.bottom + cta.top) / 2 : 680,
-        photo ? photo.top - 44 : h - 140
-      ];
-      var perBand = w < 640 ? [4, 4, 3, 3] : [5, 5, 4, 4];
-      function bandOf(i) {
-        var acc = 0;
-        for (var b = 0; b < perBand.length; b++) { acc += perBand[b]; if (i < acc) return b; }
-        return perBand.length - 1;
-      }
-      var sideTop = (pill ? pill.top : 96) + 36;
-      var sideBottom = (photo ? photo.top : h - 200) - 120;
-      function zonePos(i) {
-        if (i < 4) return { x: w * (0.22 + i * 0.187), y: bandYs[0] };
-        if (i < 10) return { x: 88, y: sideTop + ((i - 4) / 5) * (sideBottom - sideTop) };
-        if (i < 16) return { x: w - 88, y: sideTop + ((i - 10) / 5) * (sideBottom - sideTop) + 34 };
-        return { x: w * (0.12 + (i - 16) * 0.152), y: (photo ? photo.top : h - 140) - 42 };
-      }
-      cards = labels.map(function (label, i) {
-        var ax, ay;
-        if (w >= 1024) {
-          var zp = zonePos(i); ax = zp.x; ay = zp.y;
-        } else {
-          var b = bandOf(i), n = perBand[b];
-          var k = i - perBand.slice(0, b).reduce(function (sum, v) { return sum + v; }, 0);
-          ax = Math.min(w - 52, Math.max(52, ((k + 0.5) / n) * w + (b % 2 ? 12 : -8)));
-          ay = (bandYs[b] || 220) + (k % 2 ? 7 : -7);
-        }
-        var edge = Math.random() < 0.72;
-        var ox = edge
-          ? (Math.random() < 0.5 ? 58 + Math.random() * w * 0.16 : w * (0.84 + Math.random() * 0.16) - 58)
-          : 58 + Math.random() * Math.max(60, w - 116);
-        var oy = 50 + Math.random() * Math.max(160, h - 110);
-        var z = w < 1024 ? 0.82 + Math.random() * 0.24 : 0.88 + Math.random() * 0.22;
-        var base = w < 640 ? 80 : w < 1024 ? 96 : 108;
-        return {
-          ax: ax, ay: ay, ox: ox, oy: oy,
-          w: (base + (i % 3) * (w < 1024 ? 7 : 10)) * z, z: z,
-          rot: (Math.random() - 0.5) * 0.16,
-          rotDir: Math.random() > 0.5 ? 1 : -1,
+      var count = mini ? 170 : (w < 640 ? 240 : 350);
+      var labelCount = mini ? 6 : (w < 640 ? 6 : 10);
+      var cols = w < 640 ? 17 : 24, rows = Math.ceil(count / cols);
+      slips = [];
+      for (var i = 0; i < count; i++) {
+        var labelled = i < labelCount;
+        var v = labelled ? 0.1 + (i % 5) * 0.2 : Math.pow(Math.random(), 0.8);
+        slips.push({
+          angle: labelled ? (i / labelCount) * Math.PI * 2 : Math.random() * Math.PI * 2,
+          speed: labelled ? 0.22 : 0.4 + Math.random() * 0.5 + (v > 0.4 && v < 0.65 ? 0.35 : 0),
+          size: labelled ? (w < 640 ? 70 : 92) : 20 + Math.random() * 24,
+          variant: Math.floor(Math.random() * 8),
           phase: Math.random() * Math.PI * 2,
-          speed: 0.5 + Math.random() * 0.6,
-          seed: Math.random(), label: label
-        };
-      }).sort(function (a, b) { return a.z - b.z; });
-      sparkles = Array.from({ length: w < 640 ? 55 : 85 }, function (_, i) {
-        return {
-          x: Math.random() * w, y: Math.random() * h,
-          r: 1 + Math.random() * 1.8,
-          color: PALETTE[i % PALETTE.length],
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.6 + Math.random() * 1.2
-        };
-      });
+          gx: (((i % cols) + 0.5) / cols) * w + (Math.random() - 0.5) * 8,
+          gy: h * 0.14 + ((Math.floor(i / cols) + 0.5) / rows) * h * 0.74,
+          label: labelled ? CARD_LABELS[i % CARD_LABELS.length] : null,
+          v: v, radF: labelled ? 0.92 : 0.3 + Math.random() * 0.7
+        });
+      }
+      slips.sort(function (a, b) { return (a.label ? 1 : 0) - (b.label ? 1 : 0); });
+    }
+    function profile(v) {
+      if (v < 0.53) { var t = v / 0.53; return 1 - 0.68 * (t * t * (3 - 2 * t)); }
+      var t2 = (v - 0.53) / 0.47; return 0.32 + 0.58 * (t2 * t2 * (3 - 2 * t2));
     }
     function draw(now) {
       var parent = canvas.parentElement;
       var w = parent.clientWidth, h = parent.clientHeight;
+      if (!w || !h) return;
       ctx.clearRect(0, 0, w, h);
-      var scrollTop = window.scrollY;
-      vel += ((scrollTop - lastScroll) - vel) * 0.12;
-      lastScroll = scrollTop;
-      var velClamped = Math.max(-60, Math.min(60, vel));
-      var vh = window.innerHeight;
-      var openDist = Math.max(320, Math.min(540, vh * 0.62));
-      var scrollOpen = reduced ? 0 : Math.min(1, Math.max(0, (scrollTop - 16) / openDist));
-      var introP = reduced ? 1 : Math.min(1, (now - start) / 900);
-      var introOpen = (1 - (1 - Math.pow(1 - introP, 3))) * 0.35;
-      var open = Math.max(scrollOpen, introOpen);
-      pointer.x += (pointer.tx - pointer.x) * 0.045;
-      pointer.y += (pointer.ty - pointer.y) * 0.045;
       var time = now / 1000;
-      var cx = w * 0.5, cy = w < 640 ? 270 : 395;
-      var coreR = (w < 640 ? 230 : 360) * (0.8 + open * 0.5);
-      var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
-      core.addColorStop(0, "rgba(77,87,255," + (0.24 * (1 - open * 0.5)) + ")");
-      core.addColorStop(0.55, "rgba(255,141,189," + (0.09 * (1 - open * 0.5)) + ")");
-      core.addColorStop(1, "rgba(77,87,255,0)");
-      ctx.fillStyle = core;
-      ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR * 2);
-      sparkles.forEach(function (s) {
-        var tw = reduced ? 0.5 : 0.3 + 0.45 * (0.5 + 0.5 * Math.sin(time * s.speed + s.phase));
-        ctx.save();
-        ctx.globalAlpha = tw; ctx.fillStyle = s.color;
-        ctx.beginPath(); ctx.arc(s.x + pointer.x * 8, s.y + pointer.y * 6, s.r, 0, Math.PI * 2); ctx.fill();
+      pointer.x += (pointer.tx - pointer.x) * 0.05;
+      pointer.y += (pointer.ty - pointer.y) * 0.05;
+      var p = (reduced || mini) ? 0 : Math.min(1, Math.max(0, (window.scrollY - 10) / 520));
+      var e = p * p * (3 - 2 * p), burst = Math.sin(e * Math.PI);
+      var axisX = w * (mini ? 0.55 : (w < 640 ? 0.62 : 0.36)) + pointer.x * 8 + e * w * 0.08;
+      var maxRad = w * (mini ? 0.4 : 0.48) * (1 + burst * 0.3);
+      var glow = ctx.createRadialGradient(axisX, h * 0.45, 0, axisX, h * 0.45, maxRad * 1.5);
+      glow.addColorStop(0, "rgba(59,130,246,0.4)");
+      glow.addColorStop(0.55, "rgba(37,99,235,0.18)");
+      glow.addColorStop(1, "rgba(37,99,235,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(axisX - maxRad * 1.5, 0, maxRad * 3, h);
+      ctx.fillStyle = "rgba(199,210,254,0.7)";
+      for (var i = 0; i < 50; i++) {
+        ctx.globalAlpha = 0.25 + ((i * 37) % 10) / 18;
+        ctx.fillRect(((i * 173.3) % w) + Math.sin(time * 0.4 + i) * 6,
+          ((i * 271.7 + (reduced ? 0 : time * 9)) % h), 1.6, 1.6);
+      }
+      ctx.globalAlpha = 1;
+      slips.forEach(function (s) {
+        var spin = reduced ? 0 : time * s.speed * (1 + burst * 2.2);
+        var ang = s.angle + spin + e * 5.2;
+        var rad = profile(s.v) * maxRad * s.radF * (1 + burst * 0.18);
+        var front = Math.sin(ang) * 0.5 + 0.5;
+        var x = axisX + Math.cos(ang) * rad;
+        var y = h * 0.03 + s.v * h * 0.94 + (reduced ? 0 : Math.sin(time * 0.9 + s.phase) * 3);
+        var rot = Math.cos(ang) * 0.55 + (reduced ? 0 : Math.sin(time * 1.7 + s.phase) * 0.3);
+        var size = s.size * (s.label ? 1 : 0.6 + front * 0.65);
+        if (!s.label && e > 0) {
+          var floatY = reduced ? 0 : Math.sin(time * 1.4 + s.phase) * 3;
+          x = x + (s.gx - x) * e; y = y + (s.gy + floatY - y) * e;
+          rot = rot * (1 - e) + Math.sin(time + s.phase) * 0.05 * e;
+          size = s.size * (1 - e * 0.2);
+        } else if (s.label) {
+          rot = reduced ? 0 : Math.sin(time * 0.9 + s.phase) * 0.08;
+          x = Math.min(w - 66, Math.max(66, x));
+          y = Math.min(h - 42, Math.max(42, y));
+        }
+        if (x < -90 || x > w + 90 || y < -70 || y > h + 70) return;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+        ctx.globalAlpha = s.label ? 1 : 0.35 + front * 0.65;
+        if (s.label) {
+          var dw = size * (280 / 232), dh = dw * (160 / 280);
+          ctx.drawImage(paperLabelSprite(s.label), -dw / 2, -dh / 2, dw, dh);
+        } else {
+          ctx.drawImage(slipSprite(s.variant), -size / 2, -size / 3.8, size, size / 1.9);
+        }
         ctx.restore();
       });
-      cards.forEach(function (c) {
-        var lp = Math.min(1, Math.max(0, (open - c.seed * 0.2) / 0.8));
-        var e = 1 + 2.2 * Math.pow(lp - 1, 3) + 1.2 * Math.pow(lp - 1, 2);
-        var floatAmp = reduced ? 0 : 1;
-        var x = c.ax + (c.ox - c.ax) * e
-          + Math.cos(time * c.speed * 0.9 + c.phase) * 5 * c.z * floatAmp
-          + pointer.x * 14 * c.z + velClamped * 0.15 * c.z;
-        var y = c.ay + (c.oy - c.ay) * e
-          + Math.sin(time * c.speed + c.phase) * 7 * c.z * floatAmp
-          + pointer.y * 10 * c.z
-          + Math.min(scrollTop, 700) * 0.18 * c.z * Math.min(1, Math.max(0, e));
-        if (x < -110 || x > w + 110 || y < -80 || y > h + 80) return;
-        var ec = Math.min(1, Math.max(0, e));
-        var cw = c.w * (0.94 + 0.12 * ec);
-        var rot = c.rot + ec * c.rotDir * 0.07 + (reduced ? 0 : Math.sin(time * 0.7 + c.phase) * 0.035);
-        drawLabelCard(ctx, c.label, x, y, cw, rot);
-      });
     }
-    function loop(now) {
-      if (visible && !document.hidden) draw(now);
-      raf = requestAnimationFrame(loop);
-    }
+    function loop(now) { if (visible && !document.hidden) draw(now); requestAnimationFrame(loop); }
     build();
-    if (reduced) draw(performance.now()); else raf = requestAnimationFrame(loop);
+    if (reduced) draw(performance.now()); else requestAnimationFrame(loop);
     setTimeout(function () { build(); if (reduced) draw(performance.now()); }, 550);
     new ResizeObserver(function () {
       var parent = canvas.parentElement;
-      if (Math.abs(parent.clientWidth - lastW) > 40 || Math.abs(parent.clientHeight - lastH) > 160) {
+      if (Math.abs(parent.clientWidth - lastW) > 30 || Math.abs(parent.clientHeight - lastH) > 60) {
         build(); if (reduced) draw(performance.now());
       }
     }).observe(canvas.parentElement);
-    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
-    window.addEventListener("pointermove", function (e) {
-      pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
-      pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
+    window.addEventListener("pointermove", function (ev) {
+      pointer.tx = (ev.clientX / window.innerWidth - 0.5) * 2;
+      pointer.ty = (ev.clientY / window.innerHeight - 0.5) * 2;
     }, { passive: true });
   })();
 
-  /* ---------- footer labelled-card wave (leher) ---------- */
+  /* ---------- footer paper-slip wave (leher) ---------- */
   (function footerWave() {
     var canvas = document.getElementById("footer-wave");
     if (!canvas) return;
@@ -1337,17 +1322,19 @@ nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var perRow = w < 640 ? 4 : 8;
+      var perRow = w < 640 ? 9 : 16;
       cards = [];
-      for (var row = 0; row < 3; row++) {
+      for (var row = 0; row < 4; row++) {
         for (var i = 0; i < perRow; i++) {
+          var labelled = (i + row * 3) % 6 === 0;
           cards.push({
             x: (i + 0.5 + (row % 2) * 0.35) / perRow, row: row,
-            w: (w < 640 ? 82 : 118) + ((i + row) % 3) * 9,
+            w: labelled ? (w < 640 ? 84 : 112) : (w < 640 ? 40 : 56) + ((i + row) % 3) * 8,
             phase: Math.random() * Math.PI * 2,
             speed: 0.7 + Math.random() * 0.7,
-            rot: (Math.random() - 0.5) * 0.14,
-            label: CARD_LABELS[(i * 3 + row * 5) % CARD_LABELS.length]
+            rot: (Math.random() - 0.5) * 0.3,
+            label: labelled ? CARD_LABELS[(i * 3 + row * 5) % CARD_LABELS.length] : null,
+            variant: Math.floor(Math.random() * 8)
           });
         }
       }
@@ -1358,23 +1345,27 @@ nav.main a.active{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba
       ctx.clearRect(0, 0, w, h);
       var time = now / 1000;
       cards.forEach(function (c) {
-        var baseY = h * (0.16 + c.row * 0.34);
-        var wave = reduced
-          ? Math.sin(c.x * Math.PI * 3 + c.row * 1.2) * 13
-          : Math.sin(c.x * Math.PI * 3 + time * 1.5 + c.row * 1.2) * 13;
+        var baseY = h * (0.1 + c.row * 0.27);
+        var wave = Math.sin(c.x * Math.PI * 3 + (reduced ? 0 : time * 1.5) + c.row * 1.2) * 13;
         var bob = reduced ? 0 : Math.sin(time * c.speed + c.phase) * 6;
         var rot = c.rot + (reduced ? 0 : Math.sin(time * 0.8 + c.phase) * 0.04);
-        drawLabelCard(ctx, c.label, c.x * w, baseY + wave + bob, c.w, rot);
+        ctx.save(); ctx.translate(c.x * w, baseY + wave + bob);
+        if (c.label) {
+          ctx.rotate(rot * 0.4);
+          var dw = c.w * (280 / 232), dh = dw * (160 / 280);
+          ctx.drawImage(paperLabelSprite(c.label), -dw / 2, -dh / 2, dw, dh);
+        } else {
+          ctx.rotate(rot); ctx.globalAlpha = 0.85;
+          ctx.drawImage(slipSprite(c.variant), -c.w / 2, -c.w / 3, c.w, c.w * (2 / 3));
+        }
+        ctx.restore();
       });
     }
-    function loop(now) {
-      if (visible && !document.hidden) draw(now);
-      requestAnimationFrame(loop);
-    }
+    function loop(now) { if (visible && !document.hidden) draw(now); requestAnimationFrame(loop); }
     build();
     if (reduced) draw(performance.now()); else requestAnimationFrame(loop);
     new ResizeObserver(function () { build(); if (reduced) draw(performance.now()); }).observe(canvas.parentElement);
-    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
   })();
 
 })();
